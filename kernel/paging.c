@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS paging
+ * AgentOS paging
  *
  *   Kernel: first 32 MiB identity-mapped supervisor-only.
  *   Agent:  private page directory + 4 user page tables covering

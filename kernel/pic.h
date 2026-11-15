@@ -1,5 +1,5 @@
-#ifndef MYOS_PIC_H
-#define MYOS_PIC_H
+#ifndef AGENTOS_PIC_H
+#define AGENTOS_PIC_H
 
 #include <stdint.h>
 

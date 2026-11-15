@@ -20,7 +20,7 @@
   Dev keypair lives at `tools/devkey.txt` (generated, NOT committed to the repo
   by default — see note below).
 - **L4 — Boot gate**: when `/boot.enforce` exists, the kernel reads the blob,
-  checks the `MYOSIG2\0` magic, recomputes the hash over the signed region and
+  checks the `AGENTOSIG2\0` magic, recomputes the hash over the signed region and
   RSA-verifies it. Mismatch (any 1 bit flipped in `.text`) → boot refused, halt.
   No `/boot.enforce` → permissive boot (development workflow preserved).
 

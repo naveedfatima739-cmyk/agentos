@@ -160,7 +160,7 @@ parent never sees the failure except by reading its exit status later.
 The prompt prints the current working directory from `getcwd()`:
 
 ```
-/mnt/c/Users/USer/OneDrive/Desktop/myos/project20-mini-shell myshell> ls -l
+/mnt/c/Users/USer/OneDrive/Desktop/agentos/project20-mini-shell myshell> ls -l
 ```
 
 This is the single feature that makes the shell feel like a real shell and

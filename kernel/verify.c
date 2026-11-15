@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS image verification (Milestone I phase 2)
+ * AgentOS image verification (Milestone I phase 2)
  *
  * Computes an FNV-1a hash over the immutable kernel image region
  * ([__image_start, __verify_blob_start) = .text + .rodata + .data;

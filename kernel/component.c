@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS component supervisor — restartable agents + watchdog policy.
+ * AgentOS component supervisor — restartable agents + watchdog policy.
  *
  * A component owns a declarative agent spec and the pid of its current
  * instance. When the instance exits, faults, is watchdog-killed or is

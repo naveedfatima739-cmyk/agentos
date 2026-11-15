@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS audit log — fixed-size ring buffer of agent events.
+ * AgentOS audit log — fixed-size ring buffer of agent events.
  *
  * Every lifecycle transition, sleep, tool wait and kill is
  * recorded with a monotonic sequence number and the current

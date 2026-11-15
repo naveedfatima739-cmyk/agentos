@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS agent scheduler — fixed priorities + round-robin.
+ * AgentOS agent scheduler — fixed priorities + round-robin.
  *
  * Context switch model:
  *   switch_context() pushes eflags, edi, esi, ebx, ebp, then

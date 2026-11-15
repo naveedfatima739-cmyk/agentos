@@ -132,9 +132,9 @@ Implementation and verification finished:
   (`KILL_WATCHDOG`), effective even while an agent sleeps.
 - Chaos injection landed: supervisor `KILL_REQUEST` + component respawn loop.
 - Audit ring grew to 256 entries; final G run retained the full trail
-  (sequences 1..136 in `/tmp/myos_g2.log`).
+  (sequences 1..136 in `/tmp/agentos_g2.log`).
 
-Verified output (run logs `/tmp/myos_g.log`, `/tmp/myos_g2.log`):
+Verified output (run logs `/tmp/agentos_g.log`, `/tmp/agentos_g2.log`):
 
 ```
 [ ok ] G: registered 3 restartable components (restart -> quarantine)

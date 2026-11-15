@@ -1,5 +1,5 @@
 ; ============================================================
-; MyOS ring3 test agent
+; AgentOS ring3 test agent
 ;
 ; Role is passed in EAX by user_enter():
 ;   1 ring3-a      tool broker + private data + sleep

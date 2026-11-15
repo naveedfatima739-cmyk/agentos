@@ -1,5 +1,5 @@
-#ifndef MYOS_SYSCALL_H
-#define MYOS_SYSCALL_H
+#ifndef AGENTOS_SYSCALL_H
+#define AGENTOS_SYSCALL_H
 
 #include <stdint.h>
 #include "idt.h"

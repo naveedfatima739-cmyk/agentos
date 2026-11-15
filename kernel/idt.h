@@ -1,5 +1,5 @@
-#ifndef MYOS_IDT_H
-#define MYOS_IDT_H
+#ifndef AGENTOS_IDT_H
+#define AGENTOS_IDT_H
 
 #include <stdint.h>
 

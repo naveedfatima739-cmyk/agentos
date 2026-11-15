@@ -24,27 +24,27 @@
 
 ```
 [ok] supervisor prints "Demos complete; handing control to the shell."
-myos> ls
+agentos> ls
 [file] boot.count  2
 [dir ] notes  512/
 [file] memories  84
 ...
-myos> ls /notes
+agentos> ls /notes
 [file] readme.txt  140
 [file] large.dat  8192
-myos> cat /notes/readme.txt
-MyOS native storage is alive.
+agentos> cat /notes/readme.txt
+AgentOS native storage is alive.
 ...
-myos> echo shell-fs-works-42 > /notes/from-shell.txt
+agentos> echo shell-fs-works-42 > /notes/from-shell.txt
 wrote 18 bytes to /notes/from-shell.txt
-myos> cat /notes/from-shell.txt
+agentos> cat /notes/from-shell.txt
 shell-fs-works-42
-myos> ls /notes          → shows from-shell.txt  18
-myos> rm /notes/from-shell.txt
+agentos> ls /notes          → shows from-shell.txt  18
+agentos> rm /notes/from-shell.txt
 removed /notes/from-shell.txt
-myos> ls /notes          → back to readme.txt + large.dat only
-myos> whoami
-MyOS shell — interactive console v2
+agentos> ls /notes          → back to readme.txt + large.dat only
+agentos> whoami
+AgentOS shell — interactive console v2
 ```
 
 ## Notes

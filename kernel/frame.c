@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS physical frame allocator — extent-based with coalescing.
+ * AgentOS physical frame allocator — extent-based with coalescing.
  *
  * Milestone K phase 3: replaces the first-fit byte-per-frame pool with an
  * extent allocator. Free memory is kept as a sorted list of (base, count)

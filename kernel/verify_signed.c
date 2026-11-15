@@ -1,8 +1,8 @@
 /* ============================================================
- * MyOS signed-boot verification (Milestone L)
+ * AgentOS signed-boot verification (Milestone L)
  *
  * Layout of .verify_blob (filled at sign time):
- *   [0..8)    magic  "MYOSIG2\0"
+ *   [0..8)    magic  "AGENTOSIG2\0"
  *   [8..264)  RSA modulus n  (64 little-endian u32 words, 256 B)
  *   [264..268) e (uint32 LE, 65537)
  *   [268..524) RSA signature sig (64 little-endian u32 words, 256 B)

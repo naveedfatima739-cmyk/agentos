@@ -1,4 +1,4 @@
-# MyOS kernel build (run inside WSL Ubuntu)
+# AgentOS kernel build (run inside WSL Ubuntu)
 CC      := gcc
 AS      := nasm
 LD      := ld
@@ -11,7 +11,7 @@ INTERACTIVE ?= 0
 
 CFLAGS  := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
            -fno-builtin -mno-sse -mno-mmx -Wall -Wextra -O2 -I. \
-           -DMYOS_SELFTEST=$(SELFTEST) -DMYOS_CRASH_TEST=$(CRASHTEST) -DMYOS_TAMPER=$(TAMPER) -DMYOS_CRYPTO_TEST=$(CRYPTOTEST) -DMYOS_SHELL=$(INTERACTIVE) -c
+           -DAGENTOS_SELFTEST=$(SELFTEST) -DAGENTOS_CRASH_TEST=$(CRASHTEST) -DAGENTOS_TAMPER=$(TAMPER) -DAGENTOS_CRYPTO_TEST=$(CRYPTOTEST) -DAGENTOS_SHELL=$(INTERACTIVE) -c
 ASFLAGS := -f elf32
 LDFLAGS := -m elf_i386 -T linker.ld -nostdlib
 

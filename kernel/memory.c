@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS agent memory — native in-kernel vector store (Milestone H).
+ * AgentOS agent memory — native in-kernel vector store (Milestone H).
  *
  * Phase H1: per-agent entry table + store / load / query by dot product.
  * Phase H2: entries are appended to the MyFS log file `/mem` and reloaded

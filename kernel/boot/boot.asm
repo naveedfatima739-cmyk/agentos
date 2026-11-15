@@ -1,5 +1,5 @@
 ; ============================================================
-; MyOS boot entry (Multiboot 1)
+; AgentOS boot entry (Multiboot 1)
 ; Loaded by QEMU -kernel / GRUB at 1 MiB
 ; ============================================================
 BITS 32

@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS Kernel — Phase 1 / Milestone E
+ * AgentOS Kernel — Phase 1 / Milestone E
  *
  *   Milestone B: GDT, IDT, PIC, PIT, paging
  *   Milestone C: tasks, preemptive round-robin, int 0x80
@@ -66,7 +66,7 @@
 
 static void banner(void) {
     console_write("=============================================\n");
-    console_write("   MyOS v1.15  --  AI-Agent Operating System\n");
+    console_write("   AgentOS v1.15  --  AI-Agent Operating System\n");
     console_write("   v1.15: operator forensics (fsinfo/hexdump/audit-save)\n");
     console_write("=============================================\n\n");
 }
@@ -281,7 +281,7 @@ static void h_demo_start(void) {
 
     /* ---- H phase 3: embedding interface (deterministic FNV-1a -> 4 dims) ---- */
     {
-        static const char *emb = "myos-agent-memory";
+        static const char *emb = "agentos-agent-memory";
         uint32_t ev[MEM_DIM];
         int erc = mem_embed(emb, ev);
         uint32_t ekey = 0x77;
@@ -385,7 +385,7 @@ static void i_demo_start(void) {
         uint32_t active0 = (slot_active() == 'a') ? 1u : 2u;
         report_field("I", "slot_active_initial", active0);
 
-        static const uint8_t payload[] = "myos-image-v2";
+        static const uint8_t payload[] = "agentos-image-v2";
         report_field("I", "slot_stage",
                      (slot_stage(payload, (uint32_t)sizeof(payload)) == 0) ? 1u : 0u);
 
@@ -415,7 +415,7 @@ static void i_demo_start(void) {
     {
         update_service_init();
 
-        static const uint8_t upd[] = "myos-image-v3.0";
+        static const uint8_t upd[] = "agentos-image-v3.0";
         report_field("I", "update_stage",
                      (update_stage_image(upd, (uint32_t)sizeof(upd)) == 0) ? 1u : 0u);
         report_field("I", "update_apply",
@@ -517,7 +517,7 @@ static void k_demo_start(void) {
                       verify_enforce() == 0) ? 1u : 0u);
     }
 
-#if MYOS_TAMPER
+#if AGENTOS_TAMPER
     /* Test hook (TAMPER=1): arm the enforce gate with a wrong baseline and
      * a flag file. The NEXT boot must refuse to execute. */
     if (fs_create("/boot.enforce") == 0)
@@ -657,7 +657,7 @@ static void supervisor_main(void) {
                      (pa && pa->state == TASK_KILLED) ? 1u : 0u);
     }
 
-#if MYOS_SHELL
+#if AGENTOS_SHELL
     sys_write("[supervisor] Demos complete; handing control to the shell.\n");
     sys_exit();
 #else
@@ -781,7 +781,7 @@ static void fs_demo(void) {
         fs_mkdir("/notes");
 
     static const char note[] =
-        "MyOS native storage is alive.\n"
+        "AgentOS native storage is alive.\n"
         "Every write goes through a redo journal.\n"
         "A crash between commit and checkpoint is replayed\n"
         "on the next mount.\n";
@@ -929,7 +929,7 @@ static void fs_demo(void) {
         }
     }
 
-#if MYOS_CRASH_TEST
+#if AGENTOS_CRASH_TEST
     console_write("\n[fs] CRASH TEST: writing /crash.txt, halting after journal commit\n");
     if (fs_stat("/crash.txt", &st) != 0)
         fs_create("/crash.txt");
@@ -1023,7 +1023,7 @@ void kernel_main(void) {
     console_write("[ ok ] syscall gate at int 0x80 (caps + pointer validation)\n");
     console_write("[ ok ] agent policy: step budget, CPU budget, deadline, audit ring\n");
 
-#if MYOS_CRYPTO_TEST
+#if AGENTOS_CRYPTO_TEST
     console_write("\n[cryptotest] SHA-256 known-answer tests\n");
     {
         uint8_t digest[SHA256_LEN];
@@ -1064,7 +1064,7 @@ void kernel_main(void) {
                 __asm__ volatile("cli; hlt");
         }
 
-        /* RSA-2048 KAT: verify the embedded signature over msg "myos-v1-verify" */
+        /* RSA-2048 KAT: verify the embedded signature over msg "agentos-v1-verify" */
         int ok3 = rsa_verify(RSA_MSG_HASH, RSA_SIG, RSA_N, RSA_E);
         console_write(ok3 ? "[cryptotest] rsa-2048: PASS\n" : "[cryptotest] rsa-2048: FAIL\n");
         if (!ok3) {
@@ -1077,7 +1077,7 @@ void kernel_main(void) {
     }
 #endif
 
-#if MYOS_SELFTEST
+#if AGENTOS_SELFTEST
     console_write("\n[selftest] triggering divide-by-zero...\n");
     __asm__ volatile(
         "xor %%edx, %%edx\n"

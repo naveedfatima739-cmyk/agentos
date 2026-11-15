@@ -1,4 +1,4 @@
-/* MyOS linker script — 32-bit, load at 1 MiB */
+/* AgentOS linker script — 32-bit, load at 1 MiB */
 ENTRY(_start)
 
 SECTIONS

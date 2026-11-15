@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS A/B slots (Milestone I phase 3)
+ * AgentOS A/B slots (Milestone I phase 3)
  *
  * Two system-image slots live in the data namespace as plain files
  * (/slot-a, /slot-b). The active slot is marked in /boot.slot. An

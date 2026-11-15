@@ -44,16 +44,16 @@
 ## Verification transcript (fresh 16 MiB disk, INTERACTIVE=1)
 
 ```
-myos> pause 24            → pid 24 paused
-myos> ps                  → [agents] 24 age-hi PAUSED HIGH … 27
-myos> resume 24           → pid 24 resumed
-myos> ps                  → [agents] 24 age-hi READY … 37
-myos> kill 24             → pid 24 killed (a supervised component will restart)
-myos> pause 1             → refuse: the idle task must stay runnable
-myos> kill xyzzy          → usage: kill <pid>
-myos> pause 9999          → no such agent (or already dead)
-myos> audit 6             → seq=1018 tick=2550 pid=9 SLEEP …
-myos> sync                → [sync] filesystem committed
+agentos> pause 24            → pid 24 paused
+agentos> ps                  → [agents] 24 age-hi PAUSED HIGH … 27
+agentos> resume 24           → pid 24 resumed
+agentos> ps                  → [agents] 24 age-hi READY … 37
+agentos> kill 24             → pid 24 killed (a supervised component will restart)
+agentos> pause 1             → refuse: the idle task must stay runnable
+agentos> kill xyzzy          → usage: kill <pid>
+agentos> pause 9999          → no such agent (or already dead)
+agentos> audit 6             → seq=1018 tick=2550 pid=9 SLEEP …
+agentos> sync                → [sync] filesystem committed
 ```
 
 **v1.6 released.**

@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS tool broker — deterministic, side-effect-free tools.
+ * AgentOS tool broker — deterministic, side-effect-free tools.
  *
  * Agents never touch a driver or the kernel directly: they ask the
  * broker for a tool id, the syscall gate checks CAP_TOOL and the

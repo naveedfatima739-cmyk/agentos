@@ -127,8 +127,8 @@ Success criteria (all verified on QEMU boots 1 and 2):
   `CAP_DENIED`, `MEM_DENIED`, and tool/memory events.
 - `SELFTEST=1` still reports the divide-by-zero panic in ring0.
 
-Verified output (run logs `/tmp/myos_f.log`, `/tmp/myos_f2.log`,
-`/tmp/myos_selftest_f.log`):
+Verified output (run logs `/tmp/agentos_f.log`, `/tmp/agentos_f2.log`,
+`/tmp/agentos_selftest_f.log`):
 
 ```
 [fs] boot counter = 2 (persisted on disk)

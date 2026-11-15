@@ -1,5 +1,5 @@
-#ifndef MYOS_TIMER_H
-#define MYOS_TIMER_H
+#ifndef AGENTOS_TIMER_H
+#define AGENTOS_TIMER_H
 
 #include <stdint.h>
 

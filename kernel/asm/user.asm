@@ -1,5 +1,5 @@
 ; ============================================================
-; MyOS — enter ring3
+; AgentOS — enter ring3
 ;   void user_enter(uint32_t entry, uint32_t stack, uint32_t arg)
 ; ============================================================
 BITS 32

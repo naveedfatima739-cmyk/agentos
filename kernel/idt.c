@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS IDT — 32 CPU exception gates + 16 hardware IRQ gates
+ * AgentOS IDT — 32 CPU exception gates + 16 hardware IRQ gates
  * ============================================================ */
 #include "idt.h"
 

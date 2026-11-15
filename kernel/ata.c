@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS ATA PIO driver (primary master, LBA28)
+ * AgentOS ATA PIO driver (primary master, LBA28)
  *
  * Polled PIO keeps the driver small and dependency-free. All
  * accesses are single-sector; the filesystem batches them.

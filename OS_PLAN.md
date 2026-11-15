@@ -1,8 +1,8 @@
-# MyOS — Operating System Project Plan
+# AgentOS — Operating System Project Plan
 
 ## Vision
 
-Build a custom operating system ("MyOS") from scratch, focused on **reliability**,
+Build a custom operating system ("AgentOS") from scratch, focused on **reliability**,
 with the goal of producing a working, self-hosted OS before adding bells and
 whistles.
 
@@ -15,35 +15,35 @@ whistles.
 - **Emulator:** QEMU (`qemu-system-x86_64`) — recommended
 - **Boot approach:** UEFI/EFI + initramfs (or BIOS fallback)
 
-## Gap Analysis (MyOS vs. existing OSes)
+## Gap Analysis (AgentOS vs. existing OSes)
 
 ### Gap 1: No native agent supervision
 - Existing: process managers only handle CPU/memory lifecycles
-- MyOS: agent scheduler — step limits, timeouts, kill policies, audit trail
+- AgentOS: agent scheduler — step limits, timeouts, kill policies, audit trail
 
 ### Gap 2: Uncontrolled privilege for untrusted agent code
 - Existing: agent tool execution runs with host privileges
-- MyOS: microkernel-style capability-limited isolation
+- AgentOS: microkernel-style capability-limited isolation
 
 ### Gap 3: Crash / instability propagation
 - Existing: bad process/driver can take down OS
-- MyOS: panic containment + watchdog recovery
+- AgentOS: panic containment + watchdog recovery
 
 ### Gap 4: Agent memory not native
 - Existing: RAG/vector memory is app-level
-- MyOS: native agent memory service
+- AgentOS: native agent memory service
 
 ### Gap 5: Risky updates
 - Existing: non-atomic updates / weak boot verification
-- MyOS: atomic updates + verified boot
+- AgentOS: atomic updates + verified boot
 
-## Gaps MyOS will fix (v1 focus)
+## Gaps AgentOS will fix (v1 focus)
 1. Agent supervision
 2. Isolation
 3. Crash containment
 4. Native memory
 
-## Gaps MyOS will NOT fix in v1 (explicit non-goals)
+## Gaps AgentOS will NOT fix in v1 (explicit non-goals)
 - Fancy GUI compositors, real-time scheduling, custom filesystems beyond journaling.
 
 ## Phase Plan

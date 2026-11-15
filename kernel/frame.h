@@ -1,5 +1,5 @@
-#ifndef MYOS_FRAME_H
-#define MYOS_FRAME_H
+#ifndef AGENTOS_FRAME_H
+#define AGENTOS_FRAME_H
 
 #include <stdint.h>
 

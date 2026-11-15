@@ -1,5 +1,5 @@
-#ifndef MYOS_VERIFY_SIGNED_H
-#define MYOS_VERIFY_SIGNED_H
+#ifndef AGENTOS_VERIFY_SIGNED_H
+#define AGENTOS_VERIFY_SIGNED_H
 
 #include <stdint.h>
 

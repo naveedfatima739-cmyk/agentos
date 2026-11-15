@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS interrupt dispatcher
+ * AgentOS interrupt dispatcher
  *   - int 0x80             -> syscall handler
  *   - CPU exceptions 0..31  -> ring0: panic; ring3: kill that agent
  *   - hardware IRQs 32..47 -> drivers, EOI, then preemption
@@ -77,7 +77,7 @@ void isr_handler(registers_t *r) {
         }
 
         /* Ring0 fault: the kernel itself is broken. */
-        console_write("\n[MyOS] FATAL: ");
+        console_write("\n[AgentOS] FATAL: ");
         console_write(exception_name(r->int_no));
         console_write(" (#");
         console_write_dec(r->int_no);
@@ -85,7 +85,7 @@ void isr_handler(registers_t *r) {
         console_write_hex(r->err_code);
         console_write("  eip=");
         console_write_hex(r->eip);
-        console_write("\n[MyOS] System halted.\n");
+        console_write("\n[AgentOS] System halted.\n");
 
         for (;;)
             __asm__ volatile("cli; hlt");

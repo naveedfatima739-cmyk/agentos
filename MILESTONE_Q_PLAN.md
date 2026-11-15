@@ -1,6 +1,6 @@
 # Milestone Q — Release Verification Gate (Plan)
 
-> Every MyOS milestone is only worth as much as its QEMU evidence. Until now
+> Every AgentOS milestone is only worth as much as its QEMU evidence. Until now
 > that evidence lived in session-temp scripts (wiped unpredictably). This
 > milestone builds an **in-tree, one-command verification gate**:
 > `make verify` runs the whole release matrix and fails loudly.
@@ -46,7 +46,7 @@ makes it exit non-zero.
 
 - [x] Q.1 `tools/verify_all.sh` implemented (six stages, WSL-safe FIFO handling)
 - [x] Q.2 `make verify` wired in (`kernel/Makefile`)
-- [x] Q.3 Full run recorded green — `MyOS verification gate: 29 passed, 0 failed`
+- [x] Q.3 Full run recorded green — `AgentOS verification gate: 29 passed, 0 failed`
       (2026-11-10T14:57Z; one regex bug found and fixed on the way —
       `1[0-9]+` → literal `paging enabled`)
 - [x] Q.4 Docs updated (ROADMAP / README / OS_SPEC)

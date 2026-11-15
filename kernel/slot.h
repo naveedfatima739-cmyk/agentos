@@ -1,5 +1,5 @@
-#ifndef MYOS_SLOT_H
-#define MYOS_SLOT_H
+#ifndef AGENTOS_SLOT_H
+#define AGENTOS_SLOT_H
 
 #include <stdint.h>
 

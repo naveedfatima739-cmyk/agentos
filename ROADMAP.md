@@ -1,4 +1,4 @@
-# MyOS — Feature Step Breakdown (Build Roadmap)
+# AgentOS — Feature Step Breakdown (Build Roadmap)
 
 > Every new feature is divided into small, verifiable steps.
 > Build order is dependency-driven: foundations first.

@@ -1,5 +1,5 @@
-#ifndef MYOS_UPDATE_H
-#define MYOS_UPDATE_H
+#ifndef AGENTOS_UPDATE_H
+#define AGENTOS_UPDATE_H
 
 #include <stdint.h>
 

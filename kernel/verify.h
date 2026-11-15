@@ -1,5 +1,5 @@
-#ifndef MYOS_VERIFY_H
-#define MYOS_VERIFY_H
+#ifndef AGENTOS_VERIFY_H
+#define AGENTOS_VERIFY_H
 
 #include <stdint.h>
 

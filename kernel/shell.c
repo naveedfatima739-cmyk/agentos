@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS shell — minimal interactive console task.
+ * AgentOS shell — minimal interactive console task.
  *
  * Milestone M phase 3: echo input, line editing, built-ins.
  * Milestone N phase 1: filesystem built-ins backed by MyFS.
@@ -91,7 +91,7 @@ static int find_redirect(char **argv, int argc) {
 }
 
 static void print_help(void) {
-    console_write("MyOS shell commands:\n");
+    console_write("AgentOS shell commands:\n");
     console_write("  help        - this list\n");
     console_write("  ps          - dump the agent table\n");
     console_write("  mem         - frame allocator usage\n");
@@ -961,7 +961,7 @@ static void run_command(char *cmd) {
         return;
     }
     if (k_strcmp_local(argv[0], "whoami") == 0) {
-        console_write("MyOS shell — interactive console v10\n");
+        console_write("AgentOS shell — interactive console v10\n");
         return;
     }
     if (k_strcmp_local(argv[0], "halt") == 0) {
@@ -976,11 +976,11 @@ static void run_command(char *cmd) {
 }
 
 void shell_main(void) {
-    console_write("\nMyOS shell v10 — interactive console\n");
+    console_write("\nAgentOS shell v10 — interactive console\n");
     console_write("(type 'help' to list commands)\n");
 
     for (;;) {
-        console_write("myos> ");
+        console_write("agentos> ");
         line_len = 0;
 
         for (;;) {

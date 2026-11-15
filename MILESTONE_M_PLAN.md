@@ -1,6 +1,6 @@
 # Milestone M — Interactive Input + Shell (Plan)
 
-> Goal: make MyOS genuinely interactive — keyboard/serial input to a first-class
+> Goal: make AgentOS genuinely interactive — keyboard/serial input to a first-class
 > console shell, all shell behavior testable headlessly via QEMU.
 
 ## Phases — all ✅ COMPLETE
@@ -31,8 +31,8 @@ printf 'help\n' > /tmp/dr/ser.in
 ```
 help   → command list printed
 mem    → [mem] frames used=308 total=4096
-whoami → MyOS shell — interactive console v1
-echo hello-myos-interactive → hello-myos-interactive
+whoami → AgentOS shell — interactive console v1
+echo hello-agentos-interactive → hello-agentos-interactive
 ps     → full agent table (shell pid 9 READY)
 ```
 

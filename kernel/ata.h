@@ -1,5 +1,5 @@
-#ifndef MYOS_ATA_H
-#define MYOS_ATA_H
+#ifndef AGENTOS_ATA_H
+#define AGENTOS_ATA_H
 
 #include "block.h"
 

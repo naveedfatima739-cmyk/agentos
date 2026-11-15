@@ -1,4 +1,4 @@
-# MyOS Kernel
+# AgentOS Kernel
 
 32-bit Multiboot kernel built from scratch. Runs entirely inside **QEMU** —
 nothing is installed on or written to the Windows host.
@@ -181,7 +181,7 @@ replays the records, so the operation is all-or-nothing.
 - observes `svc-fault` quarantined after 3 failures (limit 2) and
   `svc-hang` quarantined after 3 watchdog kills (limit 2)
 
-Verified evidence (logs `/tmp/myos_g.log`, `/tmp/myos_g2.log`): the full G audit
+Verified evidence (logs `/tmp/agentos_g.log`, `/tmp/agentos_g2.log`): the full G audit
 trail survived (`KILL_FAULT`, `KILL_WATCHDOG`, `KILL_REQUEST`, `COMPONENT_START`,
 `COMPONENT_RESTART`, `COMPONENT_QUARANTINE` all present), `svc-ok` was killed and
 restarted to pid 20, both bad components quarantined, and the supervisor dumped the
@@ -317,7 +317,7 @@ timeout 15 make run-disk
   failure leaves the previous slot active. The demo shows a corrupted update being
   rejected and a clean one being applied.
 
-Verified evidence (logs `/tmp/myos_i1.log` … `/tmp/myos_i4.log`):
+Verified evidence (logs `/tmp/agentos_i1.log` … `/tmp/agentos_i4.log`):
 
 ```
 [I] sys_create_denied=1  sys_unlink_denied=1  data_write=1
@@ -333,7 +333,7 @@ Verified evidence (logs `/tmp/myos_i1.log` … `/tmp/myos_i4.log`):
 ## Build
 
 ```bash
-cd /mnt/c/Users/USer/OneDrive/Desktop/myos/kernel
+cd /mnt/c/Users/USer/OneDrive/Desktop/agentos/kernel
 make
 ```
 
@@ -383,7 +383,7 @@ One command, whole headless regression matrix (run inside WSL Ubuntu):
 8. signed boot end-to-end (arm → enforce → verified boot → tamper refusal)
 9. tree restored to a normal build with a fresh 16 MiB disk
 
-Prints `MyOS verification gate: 69 passed, 0 failed` on success and exits
+Prints `AgentOS verification gate: 69 passed, 0 failed` on success and exits
 non-zero otherwise. See `MILESTONE_Q_PLAN.md` (and S/R/T/U/V/W/X/Y/Z for the additions).
 
 ### Persistence test
@@ -402,9 +402,9 @@ make clean && make CRASHTEST=1
 make run-disk     # prints "SIMULATED CRASH: ... checkpoint skipped"
 
 # back up the crashed image, then rebuild normally
-cp build/disk.img /tmp/myos_disk_crashed.img
+cp build/disk.img /tmp/agentos_disk_crashed.img
 make clean && make
-cp /tmp/myos_disk_crashed.img build/disk.img
+cp /tmp/agentos_disk_crashed.img build/disk.img
 make run-disk     # prints "journal replay: N block(s) recovered"
 ```
 
@@ -422,8 +422,8 @@ Expected tail:
 ```
 [selftest] triggering divide-by-zero...
 
-[MyOS] FATAL: Divide-by-zero (#0)  err=0x00000000  eip=0x...
-[MyOS] System halted.
+[AgentOS] FATAL: Divide-by-zero (#0)  err=0x00000000  eip=0x...
+[AgentOS] System halted.
 ```
 
 Rebuild normally (`make clean && make`) afterwards.
@@ -510,7 +510,7 @@ Makefile             build + sign + agent blob + run/disk/crash/self-test target
 
 ## v1.0 — Released (milestone J complete)
 
-MyOS v1.0 builds and boots end-to-end: boot, scheduler, isolation, journaled
+AgentOS v1.0 builds and boots end-to-end: boot, scheduler, isolation, journaled
 filesystem, agent supervision, containment (fault/watchdog/chaos/quarantine),
 native memory, verified boot, A/B atomic updates.
 

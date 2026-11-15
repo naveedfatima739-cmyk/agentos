@@ -1,5 +1,5 @@
 ; ============================================================
-; MyOS context switch + new-task trampoline
+; AgentOS context switch + new-task trampoline
 ; ============================================================
 BITS 32
 

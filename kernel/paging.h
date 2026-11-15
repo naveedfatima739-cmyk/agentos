@@ -1,5 +1,5 @@
-#ifndef MYOS_PAGING_H
-#define MYOS_PAGING_H
+#ifndef AGENTOS_PAGING_H
+#define AGENTOS_PAGING_H
 
 #include <stdint.h>
 

@@ -246,7 +246,7 @@ html, body {
 <p>External commands are launched with <code>fork()</code> + <code>execvp()</code>. The child's <code>execvp()</code> replaces its address space with the new program; if that fails the child prints <code>command not found: &lt;name&gt;</code> and exits with code 1. The parent never sees the failure except by reading its exit status later.</p>
 <h3>5.3 The prompt</h3>
 <p>The prompt prints the current working directory from <code>getcwd()</code>:</p>
-<pre><code>/mnt/c/Users/USer/OneDrive/Desktop/myos/project20-mini-shell myshell&gt; ls -l</code></pre>
+<pre><code>/mnt/c/Users/USer/OneDrive/Desktop/agentos/project20-mini-shell myshell&gt; ls -l</code></pre>
 <p>This is the single feature that makes the shell feel like a real shell and not a test harness. It costs one syscall per prompt.</p>
 <h3>5.4 Background execution</h3>
 <p>Appending <code>&amp;</code> to a command runs it in the background:</p>

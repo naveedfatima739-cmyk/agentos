@@ -1,5 +1,5 @@
-#ifndef MYOS_CONSOLE_H
-#define MYOS_CONSOLE_H
+#ifndef AGENTOS_CONSOLE_H
+#define AGENTOS_CONSOLE_H
 
 #include <stdint.h>
 

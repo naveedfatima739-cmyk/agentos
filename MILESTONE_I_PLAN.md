@@ -23,8 +23,8 @@
 
 ## Verification status — ✅ COMPLETE (Milestone I done)
 
-All phases implemented and verified on QEMU (logs `/tmp/myos_i1.log` …
-`/tmp/myos_i4.log`):
+All phases implemented and verified on QEMU (logs `/tmp/agentos_i1.log` …
+`/tmp/agentos_i4.log`):
 
 - I.1: `/system/` read-only enforced at `fs_create/fs_mkdir/fs_write/fs_unlink`;
   data paths unaffected.

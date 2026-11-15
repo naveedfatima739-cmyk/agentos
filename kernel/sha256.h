@@ -1,5 +1,5 @@
-#ifndef MYOS_SHA256_H
-#define MYOS_SHA256_H
+#ifndef AGENTOS_SHA256_H
+#define AGENTOS_SHA256_H
 
 #include <stdint.h>
 

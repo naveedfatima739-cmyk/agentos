@@ -19,16 +19,16 @@
 ## Transcript highlights (INTERACTIVE=1)
 
 ```
-myos> touch /notes/r1.txt              → touched /notes/r1.txt
-myos> echo contents-r1 >> /notes/r1.txt → appended 12 bytes
-myos> echo appended-line >> /notes/r1.txt → appended 14 bytes
-myos> cat /notes/r1.txt                → contents-r1\nappended-line
-myos> cp /notes/r1.txt /notes/r2.txt   → copied 26 bytes
-myos> mv /notes/r2.txt /notes/r3.txt   → moved 26 bytes (r2 -> r3)
-myos> spawn 1                          → spawned ring3-a pid=29 (supervised)
+agentos> touch /notes/r1.txt              → touched /notes/r1.txt
+agentos> echo contents-r1 >> /notes/r1.txt → appended 12 bytes
+agentos> echo appended-line >> /notes/r1.txt → appended 14 bytes
+agentos> cat /notes/r1.txt                → contents-r1\nappended-line
+agentos> cp /notes/r1.txt /notes/r2.txt   → copied 26 bytes
+agentos> mv /notes/r2.txt /notes/r3.txt   → moved 26 bytes (r2 -> r3)
+agentos> spawn 1                          → spawned ring3-a pid=29 (supervised)
        [ring3-a] hello from ring3, testing tool broker
-myos> spawn 3                          → spawned rogue-mem pid=30 (supervised)
-myos> update status                    → active slot a / verify slot-a PASS / verify slot-b PASS
+agentos> spawn 3                          → spawned rogue-mem pid=30 (supervised)
+agentos> update status                    → active slot a / verify slot-a PASS / verify slot-b PASS
 ```
 
 **v1.7 released.**
@@ -48,14 +48,14 @@ myos> update status                    → active slot a / verify slot-a PASS / 
 ## Verification (headless FIFO, INTERACTIVE=1)
 
 ```
-myos> touch /notes/r1.txt           → touched /notes/r1.txt
-myos> echo contents-r1 >> /notes/r1.txt  → wrote 13 bytes to /notes/r1.txt
-myos> cat /notes/r1.txt             → contents-r1
-myos> cp /notes/r1.txt /notes/r2.txt → copied 13 bytes
-myos> mv /notes/r2.txt /notes/r3.txt → moved 13 bytes (removed source)
-myos> cat /notes/r3.txt             → contents-r1
-myos> spawn 1                       → spawned ring3-a pid=<N> (supervised)
-myos> update status                 → active slot a / verify a PASS / verify b …
-myos> spawn 3                       → spawned rogue-mem pid=<N>; shortly
+agentos> touch /notes/r1.txt           → touched /notes/r1.txt
+agentos> echo contents-r1 >> /notes/r1.txt  → wrote 13 bytes to /notes/r1.txt
+agentos> cat /notes/r1.txt             → contents-r1
+agentos> cp /notes/r1.txt /notes/r2.txt → copied 13 bytes
+agentos> mv /notes/r2.txt /notes/r3.txt → moved 13 bytes (removed source)
+agentos> cat /notes/r3.txt             → contents-r1
+agentos> spawn 1                       → spawned ring3-a pid=<N> (supervised)
+agentos> update status                 → active slot a / verify a PASS / verify b …
+agentos> spawn 3                       → spawned rogue-mem pid=<N>; shortly
                                       KILL_FAULT in audit (containment holds)
 ```

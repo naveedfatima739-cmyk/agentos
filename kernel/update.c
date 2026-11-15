@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS update service (Milestone I phase 4)
+ * AgentOS update service (Milestone I phase 4)
  *
  * Thin end-to-end pipeline over the A/B slots and the image
  * verification primitive:

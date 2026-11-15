@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS RSA-2048 verify — freestanding, 64-limb little-endian.
+ * AgentOS RSA-2048 verify — freestanding, 64-limb little-endian.
  *
  * Schoolbook reduction: additions and subtractions guarded by
  * compare-and-subtract, plus a 65-bit carry path for sums that

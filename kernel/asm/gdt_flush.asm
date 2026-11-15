@@ -1,5 +1,5 @@
 ; ============================================================
-; MyOS — load the GDT and reload all segment selectors
+; AgentOS — load the GDT and reload all segment selectors
 ; ============================================================
 BITS 32
 

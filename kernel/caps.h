@@ -1,5 +1,5 @@
-#ifndef MYOS_CAPS_H
-#define MYOS_CAPS_H
+#ifndef AGENTOS_CAPS_H
+#define AGENTOS_CAPS_H
 
 /* Capabilities are coarse permission bits checked at the syscall gate.
  * Tool ids are a separate per-agent namespace bitmask (tool_mask). */

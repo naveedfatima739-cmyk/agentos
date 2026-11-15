@@ -1,5 +1,5 @@
-#ifndef MYOS_SCHED_H
-#define MYOS_SCHED_H
+#ifndef AGENTOS_SCHED_H
+#define AGENTOS_SCHED_H
 
 #include <stdint.h>
 #include "paging.h"

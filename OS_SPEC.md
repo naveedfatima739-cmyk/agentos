@@ -1,12 +1,12 @@
-# MyOS — Official Project Documentation
+# AgentOS — Official Project Documentation
 
-## 1. What MyOS Is
+## 1. What AgentOS Is
 
-**MyOS** is a custom operating system being built from scratch with a singular
+**AgentOS** is a custom operating system being built from scratch with a singular
 purpose: to host **AI agents as first-class workloads**.
 
 While general-purpose OSes (Windows, Linux, macOS) treat AI agents as ordinary
-user processes, MyOS is engineered so that autonomous agents are first-class
+user processes, AgentOS is engineered so that autonomous agents are first-class
 citizens — supervised, isolated, memory-backed, and crash-contained.
 
 ## 2. What We Are Going to Build
@@ -29,9 +29,9 @@ filesystems beyond journaling.
 - Native agent memory service (vector memory / RAG)
 - Atomic updates + verified boot
 
-## 4. Gaps Found in Existing OSes — Which MyOS Fixes
+## 4. Gaps Found in Existing OSes — Which AgentOS Fixes
 
-| # | Gap | How Existing OSs Handle It (poorly) | How MyOS Fixes It |
+| # | Gap | How Existing OSs Handle It (poorly) | How AgentOS Fixes It |
 |---|---|---|---|
 | 1 | No agent supervision | Not applicable — agents are just processes | Native agent scheduler |
 | 2 | Privilege for untrusted agent code | Host-level privileges | Capability-limited sandbox |
@@ -235,7 +235,7 @@ updates (I).
 
 - **SHA-256 verified:** empty string, `"abc"`, and the quick-brown-fox message all
   match FIPS-180-4 KATs.
-- **RSA-2048 verified:** the embedded signature over `"myos-v1-verify"` verifies in
+- **RSA-2048 verified:** the embedded signature over `"agentos-v1-verify"` verifies in
   the kernel.
 - **Build-time signing:** `make sign` produces a signed image via a two-pass build.
 - **Signed gate:** with `/boot.enforce` on the disk, the boot prints
@@ -252,11 +252,11 @@ updates (I).
   line editing with backspace, built-ins parsed in C (`help`, `ps`, `mem`,
   `echo`, `whoami`, `halt`).
 - **Headless transcript:** `-serial pipe:` FIFOs with a concurrent reader.
-  Typed `help`/`mem`/`whoami`/`echo hello-myos-interactive`/`ps` produce:
+  Typed `help`/`mem`/`whoami`/`echo hello-agentos-interactive`/`ps` produce:
   ```
   help    → command list
   mem     → [mem] frames used=308 total=4096
-  whoami  → MyOS shell — interactive console v1
+  whoami  → AgentOS shell — interactive console v1
   ps      → full agent table; shell pid 9 READY
   ```
 - **SELFTEST regression:** still panics and halts cleanly on ring0 divide-by-zero.
@@ -472,7 +472,7 @@ guest verbatim (found via a new `DEBUG_GATE=1` transcript hook).
   (`ata0 (16384 KiB)`), MyFS version 2, total blocks 32768, inode count
   1024, `data start 330`, free blocks 32380, free inodes 1010.
 - **Raw file bytes:** `hexdump /notes/readme.txt 48` prints offset | hex |
-  `|ASCII|` gutter and decodes the file exactly (`MyOS native storage is
+  `|ASCII|` gutter and decodes the file exactly (`AgentOS native storage is
   alive…`); `hexdump /boot.verify 16` shows the FNV baseline as hex-ASCII.
 - **Audit flush on demand:** `audit-save` prints `[audit-save] wrote 256
   event(s) to /audit.log`.
@@ -482,6 +482,6 @@ guest verbatim (found via a new `DEBUG_GATE=1` transcript hook).
 
 ---
 
-**Summary:** MyOS = AI-agent-first OS that fixes the five biggest gaps
+**Summary:** AgentOS = AI-agent-first OS that fixes the five biggest gaps
 (supervision, isolation, containment, memory, updates) that general-purpose OSes
 do not address.

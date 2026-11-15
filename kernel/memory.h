@@ -1,5 +1,5 @@
-#ifndef MYOS_MEMORY_H
-#define MYOS_MEMORY_H
+#ifndef AGENTOS_MEMORY_H
+#define AGENTOS_MEMORY_H
 
 #include <stdint.h>
 

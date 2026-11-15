@@ -1,5 +1,5 @@
-#ifndef MYOS_AUDIT_H
-#define MYOS_AUDIT_H
+#ifndef AGENTOS_AUDIT_H
+#define AGENTOS_AUDIT_H
 
 #include <stdint.h>
 

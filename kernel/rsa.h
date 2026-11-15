@@ -1,5 +1,5 @@
-#ifndef MYOS_RSA_H
-#define MYOS_RSA_H
+#ifndef AGENTOS_RSA_H
+#define AGENTOS_RSA_H
 
 #include <stdint.h>
 

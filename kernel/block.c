@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS block layer
+ * AgentOS block layer
  *
  * Provides one primary sector device. Prefers a real ATA disk
  * (persistent across QEMU runs); falls back to a 2 MiB RAM disk

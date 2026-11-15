@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS syscalls — int 0x80, number in eax, args ebx/ecx/edx
+ * AgentOS syscalls — int 0x80, number in eax, args ebx/ecx/edx
  *
  * Every call from a ring3 agent passes through the capability gate.
  * User pointers are validated against the agent's own address space

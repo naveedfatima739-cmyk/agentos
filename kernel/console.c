@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS console — VGA text mode + COM1 serial mirror
+ * AgentOS console — VGA text mode + COM1 serial mirror
  * ============================================================ */
 #include "console.h"
 #include "io.h"

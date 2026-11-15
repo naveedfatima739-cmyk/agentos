@@ -1,5 +1,5 @@
-#ifndef MYOS_BLOCK_H
-#define MYOS_BLOCK_H
+#ifndef AGENTOS_BLOCK_H
+#define AGENTOS_BLOCK_H
 
 #include <stdint.h>
 

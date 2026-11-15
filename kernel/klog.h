@@ -1,5 +1,5 @@
-#ifndef MYOS_KLOG_H
-#define MYOS_KLOG_H
+#ifndef AGENTOS_KLOG_H
+#define AGENTOS_KLOG_H
 
 #include <stdint.h>
 

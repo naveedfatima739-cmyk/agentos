@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# MyOS RSA-2048 key/signature tool.
+# AgentOS RSA-2048 key/signature tool.
 #
 # Usage:
 #   python3 rsatool.py gen                       > keypair.txt

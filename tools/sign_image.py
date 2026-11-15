@@ -6,7 +6,7 @@
 # blob. Reads (or creates) a development keypair at tools/devkey.txt.
 #
 # Blob layout (little-endian 32-bit words throughout):
-#   magic   8 bytes  "MYOSIG2\0"
+#   magic   8 bytes  "AGENTOSIG2\0"
 #   n       256 bytes  (64 little-endian u32 words)
 #   e       4 bytes   (uint32 LE, 65537)
 #   sig     256 bytes  (64 little-endian u32 words)
@@ -82,7 +82,7 @@ def main():
     n_words = [int.from_bytes(n.to_bytes(256, 'big')[i:i+4], 'big') for i in range(0, 256, 4)][::-1]
     s_words = [int.from_bytes(sig_int.to_bytes(256, 'big')[i:i+4], 'big') for i in range(0, 256, 4)][::-1]
 
-    blob = b'MYOSIG2\0' + word_bytes(n_words) + struct.pack('<I', e) + word_bytes(s_words)
+    blob = b'AGENTOSIG2\0' + word_bytes(n_words) + struct.pack('<I', e) + word_bytes(s_words)
     blob += b'\0' * (4096 - len(blob))
 
     with open(outpath, 'wb') as f:

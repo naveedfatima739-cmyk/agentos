@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-# MyOS release verification gate.
+# AgentOS release verification gate.
 #
 # Runs the full headless regression matrix inside WSL Ubuntu:
 #   1. normal build + fresh-disk boot (FATAL=0, demos complete)
@@ -25,7 +25,7 @@ REPO_ROOT=$(cd "$SCRIPT_DIR/.." && pwd)
 KERNEL_DIR="$REPO_ROOT/kernel"
 cd "$KERNEL_DIR" || { echo "FATAL: cannot cd to $KERNEL_DIR"; exit 2; }
 
-WORK=$(mktemp -d /tmp/myos_verify.XXXXXX)
+WORK=$(mktemp -d /tmp/agentos_verify.XXXXXX)
 LOG="$WORK/logs"
 mkdir -p "$LOG"
 DISK="$WORK/disk.img"
@@ -68,7 +68,7 @@ build_sign() { # <flag args...> — two-pass signed image via `make sign`
 }
 
 echo "============================================================"
-echo " MyOS release verification gate ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+echo " AgentOS release verification gate ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
 echo " kernel dir: $KERNEL_DIR"
 echo " scratch:    $WORK"
 echo "============================================================"
@@ -77,7 +77,7 @@ echo "==== [1/9] normal build + fresh-disk boot ===="
 if build; then
     new_disk
     boot_disk "$LOG/s1.log" 55
-    expect_grep "$LOG/s1.log" "MyOS v1\.[0-9]+"                       "stage 1: banner present"
+    expect_grep "$LOG/s1.log" "AgentOS v1\.[0-9]+"                       "stage 1: banner present"
     expect_grep "$LOG/s1.log" "formatted a new MyFS volume"           "stage 1: fresh volume formatted"
     expect_grep "$LOG/s1.log" "paging enabled"                        "stage 1: paging up"
     expect_grep "$LOG/s1.log" "double-indirect: ok"                   "stage 1: MyFS double-indirect round-trip"
@@ -191,7 +191,7 @@ if build INTERACTIVE=1; then
         cp "$LOG/s5.log" /mnt/c/Users/USer/AppData/Local/Temp/opencode/gate_s5_debug.log 2>/dev/null || true
     fi
     expect_grep "$LOG/s5.log" "handing control to the shell"          "stage 5: supervisor hands over"
-    expect_grep "$LOG/s5.log" "MyOS shell v10"                        "stage 5: shell v10 banner"
+    expect_grep "$LOG/s5.log" "AgentOS shell v10"                        "stage 5: shell v10 banner"
     expect_grep "$LOG/s5.log" "pid $HI_PID paused"                     "stage 5: pause accepted"
     expect_grep "$LOG/s5.log" "age-hi[[:space:]]+PAUSED"               "stage 5: ps shows PAUSED"
     expect_grep "$LOG/s5.log" "pid $HI_PID resumed"                     "stage 5: resume accepted"
@@ -207,7 +207,7 @@ if build INTERACTIVE=1; then
     expect_grep "$LOG/s5.log" "\[dmesg\] end"                           "stage 5: dmesg runs to completion"
     expect_grep "$LOG/s5.log" "fsck: clean"                            "stage 5: fsck audits the volume clean"
     expect_grep "$LOG/s5.log" "\\[fsinfo\\] data start"                  "stage 5: fsinfo prints geometry"
-    expect_grep "$LOG/s5.log" "MyOS native storage"                   "stage 5: hexdump shows file bytes"
+    expect_grep "$LOG/s5.log" "AgentOS native storage"                   "stage 5: hexdump shows file bytes"
     expect_grep "$LOG/s5.log" "audit-save\] wrote"                     "stage 5: audit-save flushes the ring"
     expect_grep "$LOG/s5.log" "\\[inspect\\] caps="                     "stage 5: inspect shows caps"
     expect_grep "$LOG/s5.log" "\\[verify\\] match            yes"        "stage 5: verify status reports a matching image"
@@ -301,7 +301,7 @@ fi
 
 echo
 echo "============================================================"
-echo " MyOS verification gate: $PASS passed, $FAIL failed"
+echo " AgentOS verification gate: $PASS passed, $FAIL failed"
 echo " logs: $LOG"
 echo "============================================================"
 [ "$FAIL" -eq 0 ]

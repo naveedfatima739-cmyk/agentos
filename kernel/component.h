@@ -1,5 +1,5 @@
-#ifndef MYOS_COMPONENT_H
-#define MYOS_COMPONENT_H
+#ifndef AGENTOS_COMPONENT_H
+#define AGENTOS_COMPONENT_H
 
 #include <stdint.h>
 

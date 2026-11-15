@@ -1,5 +1,5 @@
-#ifndef MYOS_MYFS_H
-#define MYOS_MYFS_H
+#ifndef AGENTOS_MYFS_H
+#define AGENTOS_MYFS_H
 
 #include <stdint.h>
 

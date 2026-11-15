@@ -1,5 +1,5 @@
 ; ============================================================
-; MyOS interrupt stubs
+; AgentOS interrupt stubs
 ;   32 CPU exceptions + 16 hardware IRQs, all funnel into
 ;   a single C handler: isr_handler(registers_t *r)
 ; ============================================================

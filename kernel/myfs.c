@@ -1,5 +1,5 @@
 /* ============================================================
- * MyFS — journaled inode filesystem for MyOS
+ * MyFS — journaled inode filesystem for AgentOS
  *
  * Write path:
  *   modify cached blocks -> journal_commit()

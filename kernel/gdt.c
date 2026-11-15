@@ -1,5 +1,5 @@
 /* ============================================================
- * MyOS GDT — flat 32-bit segments + ring3 segments + TSS.
+ * AgentOS GDT — flat 32-bit segments + ring3 segments + TSS.
  *
  * Selectors:
  *   0x08 ring0 code   0x10 ring0 data
