@@ -1,0 +1,3 @@
+/mnt/c/Users/USer/OneDrive/Desktop/myos/project20-mini-shell myshell> [background pid 486]
+/mnt/c/Users/USer/OneDrive/Desktop/myos/project20-mini-shell myshell> Sun Nov 15 11:43:15 PKT 2026
+/mnt/c/Users/USer/OneDrive/Desktop/myos/project20-mini-shell myshell> 

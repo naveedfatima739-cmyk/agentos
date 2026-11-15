@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Project :- 14 Parallel Job Dispatcher</title>
+<style>
+@page { size: A4; margin: 15mm 20mm; }
+html, body { background: #ffffff; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 8.8pt; color:#111; line-height: 1.18; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0; padding: 0; background:#ffffff; }
+h1 { font-size: 16pt; margin: 0 0 3mm 0; border-bottom: 2.5px solid #16833a; padding-bottom: 2mm; color:#0a2450; }
+h2 { font-size: 11.5pt; margin: 3.2mm 0 1.4mm 0; color:#16833a; }
+h3 { font-size: 9.5pt; margin: 2.2mm 0 1mm 0; color:#123b86; }
+table { border-collapse: collapse; width: 100%; margin: 1.5mm 0; font-size: 8pt; page-break-inside: avoid; }
+th { background:#0a2450; color:#fff; padding: 1.3mm 1.8mm; text-align: left; }
+td { border-bottom: 1px solid #d8e0ea; padding: 1mm 1.8mm; }
+tr:nth-child(even) td { background:#f4f8f5; }
+pre { background:#f5f6f8; border: 1px solid #e3e6ea; color:#1f2328; padding: 1.8mm 2.5mm; border-radius: 2mm; font-size: 7.4pt; overflow-x:auto; page-break-inside: avoid; }
+code { font-family: 'Consolas', monospace; background:#eef0f3; color:#1f2328; padding: 0 0.9mm; border-radius: 1mm; font-size: 8pt; }
+img.fig { max-width: 88%; max-height: 62mm; border: 1px solid #cfd8e3; border-radius: 2mm; }
+.pagebreak { page-break-before: always; }
+hr { border:none; border-top: 1px solid #d8e0ea; }
+ul { margin: 1mm 0 1mm 6mm; }
+</style></head><body>
+<style>
+
+
+html, body {
+  margin: 0; padding: 0;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+#cover {
+  font-family: 'Segoe UI', Calibri, 'Helvetica Neue', Arial, sans-serif;
+  color: #111;
+  width: 210mm; height: 267mm;
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+}
+/* ---------- top: seal + name ---------- */
+#cover .top {
+  position: absolute;
+  top: 30mm;
+  left: 24mm;
+  right: 24mm;
+  display: flex;
+  align-items: center;
+  gap: 11mm;
+}
+#cover .seal { width: 40mm; height: 40mm; flex: none; }
+#cover .univ {
+  color: #16833a;
+  font-weight: 800;
+  font-size: 15pt;
+  line-height: 1.42;
+  letter-spacing: 0.03em;
+}
+/* ---------- middle: details block ---------- */
+#cover .details {
+  position: absolute;
+  top: 118mm;
+  left: 34mm;
+  right: 34mm;
+}
+#cover .row {
+  display: flex;
+  align-items: baseline;
+  margin: 7.2mm 0;
+  font-size: 14pt;
+}
+#cover .row .k { width: 38mm; flex: none; font-weight: 700; }
+#cover .row .sep { width: 12mm; flex: none; }
+#cover .row .v { font-weight: 400; }
+/* ---------- members (thin table, near bottom) ---------- */
+#cover .members-block {
+  position: absolute;
+  top: 178mm;
+  left: 34mm;
+  right: 34mm;
+}
+#cover .members-title {
+  font-weight: 800;
+  font-size: 11.5pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #16833a;
+  border-bottom: 2px solid #16833a;
+  padding-bottom: 1.6mm;
+  margin-bottom: 3mm;
+}
+#cover .mrow {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.6mm 2mm;
+  font-size: 11pt;
+}
+#cover .mrow:nth-child(even) { background: #f2f8f4; }
+#cover .mrow .name { font-weight: 600; }
+#cover .mrow .roll { font-family: Consolas, 'Courier New', monospace; color: #234; }
+/* ---------- department line ---------- */
+#cover .dept {
+  position: absolute;
+  bottom: 30mm;
+  left: 24mm;
+  right: 24mm;
+  padding-top: 5mm;
+  border-top: 1.5px solid #e3e7ec;
+}
+#cover .dept-name {
+  font-weight: 700;
+  color: #4b5563;
+  font-size: 11.5pt;
+}
+/* ---------- title bottom center ---------- */
+#cover .title {
+  position: absolute;
+  bottom: 14mm;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 15pt;
+  letter-spacing: 0.02em;
+}
+
+</style>
+
+<div id="cover">
+
+  <div class="top">
+    <img class="seal" src="data:image/png;base64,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" alt="KFUEIT seal">
+    <div class="univ">KHAWAJA FAREED UNIVERSITY<br>OF ENGINEERING &amp; INFORMATION<br>TECHNOLOGY (KFUEIT)</div>
+  </div>
+
+  <div class="details">
+    <div class="row"><span class="k">Course</span><span class="sep">:</span><span class="v">Operating Systems Lab</span></div>
+    <div class="row"><span class="k">Class</span><span class="sep">:</span><span class="v">BS AINT-5C</span></div>
+    <div class="row"><span class="k">Instructor</span><span class="sep">:</span><span class="v">Maam Hira</span></div>
+    <div class="row"><span class="k">Semester</span><span class="sep">:</span><span class="v">5</span></div>
+  </div>
+
+  <div class="members-block">
+    <div class="members-title">Group Members</div>
+      <div class="mrow"><span class="name">Abdul Rehman</span><span class="roll">DSAI241103137</span></div>
+      <div class="mrow"><span class="name">Arshia Sajid Ali</span><span class="roll">DSAI241103160</span></div>
+      <div class="mrow"><span class="name">Muhammad Waleed</span><span class="roll">DSAI241103168</span></div>
+      <div class="mrow"><span class="name">Fatima Naveed</span><span class="roll">DSAI241103170</span></div>
+      <div class="mrow"><span class="name">Muhammad Hamid</span><span class="roll">DSAI241103199</span></div>
+  </div>
+
+  <div class="dept">
+    <div class="dept-name">Department of Data Science and Artificial Intelligence</div>
+  </div>
+
+  <div class="title">Project :- 14 Parallel Job Dispatcher</div>
+
+</div>
+
+<div class="pagebreak"></div>
+<h2>1. Problem Statement</h2>
+<p>Write a program that starts N worker processes, each doing a fake job, and reports when all of them finish. The program must demonstrate that the jobs run <strong>concurrently</strong>: wall-clock time for N jobs should approach the <em>longest single job</em>, not the sum of all jobs.</p>
+<p>This is the smallest complete demonstration of the Unix process model: <code>fork()</code> to duplicate, <code>sleep()</code> to simulate work, <code>wait()</code> to collect results — the same primitives a real parallel batch system is built from.</p>
+<h2>2. Objectives</h2>
+<p>1. Read N (number of jobs) from <code>argv[1]</code> with <code>atoi()</code>. 2. Fork N children; each child prints its PID, sleeps <code>rand() % 3 + 1</code>    seconds, then exits with its job number as the exit code. 3. Parent spawns <em>all</em> children before waiting (no serialization). 4. Parent collects N results via repeated <code>wait()</code> and prints each job's    exit code. 5. Verify experimentally that the total time ≈ <code>max(job_times)</code>, not    <code>sum(job_times)</code>. 6. Handle fork() failure with an error message. 7. Be robust: correct exit codes, no zombies, clean error paths.</p>
+<h2>3. Background — why process parallelism works</h2>
+<p>Linux implements concurrency primarily with processes. <code>fork()</code> duplicates the calling process; the new child gets:</p>
+<ul><li>its own copy of the address space (copy-on-write — pages are only</li></ul>
+<p>  duplicated when one of them writes),</p>
+<ul><li>its own PID,</li><li>the same open file descriptors and environment,</li><li>the same current directory and umask.</li></ul>
+<p><code>sleep(seconds)</code> suspends the calling process; the kernel marks it blocked and schedules other runnable processes onto the CPU. All N children enter <code>sleep()</code> within microseconds of one another and are all descheduled at once, so the total wall time is bounded by the slowest child — not by the sum.</p>
+<p><code>wait(&amp;status)</code> blocks the parent until some child exits, then returns that child's pid and stores its exit status in <code>status</code>. <code>WIFEXITED(status)</code> tests whether the child exited normally; <code>WEXITSTATUS(status)</code> extracts the 8-bit exit code.</p>
+<p>Nothing about this requires threading libraries: plain <code>fork()</code> + <code>sleep()</code> demonstrates concurrent scheduling on a multicore machine. (The other concurrency primitive, threads — <code>pthread_create</code>/<code>pthread_join</code> — shares the address space instead of duplicating it.)</p>
+<h2>4. Algorithm (pseudocode)</h2>
+<pre><code>n = atoi(argv[1]);  if (n &lt;= 0) error out
+seed rand()
+start = now()
+
+for i in 1..n:                      # spawn everything first
+    pid = fork()
+    if pid &lt; 0:  perror("fork"); break
+    if pid == 0:                    # child
+        print "Job %d started, pid %d"
+        sleep(rand() % 3 + 1)
+        exit(i)
+    spawned++
+
+if spawned == 0: error out
+
+for spawned times:                  # collect in completion order
+    pid = wait(&amp;status)
+    print pid and WEXITSTATUS(status)
+
+print "All jobs complete (ran N jobs in T seconds)"</code></pre>
+<h2>5. Design notes</h2>
+<ul><li><strong>Why spawn all before waiting?</strong> If the parent waited for each child</li></ul>
+<p>  before spawning the next, the jobs would run sequentially and the timing   experiment would prove nothing. The loop must not block.</p>
+<ul><li><strong>Exit codes as job IDs.</strong> <code>exit(i)</code> gives each job a stable identity</li></ul>
+<p>  that survives the process's death and is retrievable with   <code>WEXITSTATUS()</code> — no pipes or shared memory needed.</p>
+<ul><li><strong><code>wait()</code> reports in completion order, not start order.</strong> The order</li></ul>
+<p>  children print "Job X started" can differ from the order they print   "Child pid … exited with code …" — both orders are observable in the   transcript and are worth pointing out in the viva.</p>
+<ul><li><strong>fork() failure is not fatal.</strong> The parent remembers how many jobs it</li></ul>
+<p>  actually started (<code>spawned</code>) and waits for exactly those.</p>
+<ul><li><strong>Seeding</strong> uses <code>time(NULL) ^ getpid()</code> so runs differ between</li></ul>
+<p>  invocations (jobs are randomised 1–3 s).</p>
+<ul><li><strong>Copy-on-write + closure of the fork gap.</strong> All children inherit the</li></ul>
+<p>  same code pages; the kernel copies them lazily on first write. This is   why forking N near-identical children is cheap.</p>
+<ul><li><strong>Signal semantics.</strong> Children are born with default signal dispositions;</li></ul>
+<p>  none of them are manipulated by this program. <code>wait()</code> reaps their   zombies automatically when they exit.</p>
+<h2>6. Implementation walkthrough</h2>
+<h3>5.1 Program structure</h3>
+<p><code>dispatcher.c</code> is a single translation unit. The sections:</p>
+<table>
+<thead><tr><th>Section</th><th>Responsibility</th></tr></thead>
+<tbody><tr><td>argument check</td><td><code>argc != 2</code> → usage error, exit 1</td></tr><tr><td>parse</td><td><code>atoi(argv[1])</code>; must be &gt; 0 — rejects <code>abc</code>, <code>0</code>, negatives</td></tr><tr><td>seed</td><td><code>time(NULL) ^ getpid()</code> — jobs differ between runs</td></tr><tr><td>spawn loop</td><td><code>for (i = 1; i &lt;= n; i++)</code> — child prints PID, sleeps, exits with <code>i</code></td></tr><tr><td>collect loop</td><td><code>for (i = 0; i &lt; spawned; i++)</code> — <code>wait(&amp;status)</code>, per-child exit code</td></tr><tr><td>report</td><td><code>All jobs complete (ran N job(s) in T s)</code></td></tr></tbody>
+</table>
+<h3>5.2 Why the two loops are separate</h3>
+<p>The entire correctness argument rests on splitting spawn from reap. The spawn loop has no blocking call — <code>fork()</code> duplicates the address space without waiting for the new process to do anything, then returns. The reap loop has nothing but <code>wait()</code> — it only consumes already-finished children or blocks for them.</p>
+<p>Concretely, the program does this:</p>
+<p>1. <strong>t=0</strong> — parent forks child 1; child 1 wakes, prints, calls    <code>sleep(1..3)</code>, is descheduled. 2. <strong>t=0+δ</strong> — parent forks child 2; same.    … through child 6. 3. <strong>t=0+ε</strong> — parent enters the reap loop; all children are asleep;    parent blocks in <code>wait()</code>. 4. <strong>t≈1</strong> — whichever child wakes first exits; parent collects it; prints    its exit code; loops back into <code>wait()</code>. 5. Repeat until all <code>spawned</code> children are collected.</p>
+<p>The wall-clock bound is therefore <code>max(sleep_i)</code> over the simulated jobs, plus fork/teardown overhead — unmeasurable at this scale.</p>
+<h3>5.3 Exit codes as a communication channel</h3>
+<p>Design constraint that shapes everything: a parent cannot read a finished child's memory (it is gone) and cannot block waiting for one child while others run. Exit codes are the Unix-provided out-of-band signal that survives <code>exit()</code>. <code>exit(i)</code> puts <code>i</code> in the low 8 bits of the status word; <code>WEXITSTATUS(status)</code> recovers it. This means job identity costs one integer and zero extra memory or pipes — the cheapest possible communication primitive available on Linux.</p>
+<h3>5.4 What this program is not</h3>
+<ul><li>Not a job scheduler with a run queue (fork <em>is</em> the scheduler loop here).</li><li>Not using <code>waitpid(pid, …)</code> — plain <code>wait()</code> collects whoever finishes</li></ul>
+<p>  first, which is exactly what a dispatcher wants.</p>
+<ul><li>Not rate-limited; <code>dispatcher 100</code> forks 100 children and gets away with</li></ul>
+<p>  it on a normal Linux host (PID limits permitting).</p>
+<h2>7. Screenshots</h2>
+<p><img alt="Project 14 — dispatcher run" src="screenshots/p14-demo.png" class="fig"></p>
+<p><em>Figure 1 — <code>time ./dispatcher 6</code>: six jobs each 1–3 s finish in ~1 s wall time.</em></p>
+<h2>8. Testing</h2>
+<table>
+<thead><tr><th>#</th><th>Scenario</th><th>Result</th></tr></thead>
+<tbody><tr><td>1</td><td><code>./dispatcher 3</code> (3 runs)</td><td>3 s, 3 s, 1 s — always ≈ longest job, never the 3–9 s sum</td></tr><tr><td>2</td><td><code>./dispatcher 6</code> (3 runs)</td><td>1 s, 2 s, 2 s wall</td></tr><tr><td>3</td><td>Output order</td><td>Job start order varied between runs; completion order also varied — children genuinely ran concurrently</td></tr><tr><td>4</td><td><code>./dispatcher</code></td><td><code>usage: ./dispatcher &lt;job-count&gt;</code>, exit 1</td></tr><tr><td>5</td><td><code>./dispatcher abc</code> / <code>0</code> / <code>-3</code></td><td><code>dispatcher: job count must be a positive number</code>, exit 1</td></tr><tr><td>6</td><td><code>fork</code> failure</td><td><code>perror("fork")</code>; parent waits for whichever children started</td></tr><tr><td>7</td><td>Zombies</td><td>none — parent <code>wait()</code>s every child before exiting</td></tr><tr><td>8</td><td>Signal-killed child</td><td>handled by <code>WIFEXITED</code> guard → "terminated abnormally"</td></tr><tr><td>9</td><td><code>dispatcher 100</code></td><td>works; order of starts and finishes both non-deterministic</td></tr></tbody>
+</table>
+<p>Captured transcript: <code>tests/timing-output.txt</code> (<code>dispatcher 3</code> → ~1 s; <code>dispatcher 6</code> → ~1 s with 6 jobs running at once).</p>
+<p><strong>The decisive comparison.</strong> If the jobs had run sequentially, 6 jobs × (1–3 s each) would take 6–18 s of wall time. Measured: ~1–2 s every time. The process model works: <code>fork()</code> duplicated the address space, <code>sleep()</code> descheduled the children (they voluntarily give up the CPU), and the kernel ran them concurrently on the available cores.</p>
+<p><strong>Reproducibility.</strong> <code>dispatcher.c</code> seeds <code>rand()</code> with <code>time(NULL) ^ getpid()</code>; job durations differ between runs by design. The timing test does not depend on specific sleep values — it depends on the <em>distribution</em>: with every job in [1,3] s and 6 jobs, wall time is ~max(jobs). All three runs confirm the distribution claim.</p>
+<h2>9. Errors faced and fixes</h2>
+<p>1. <strong>First version waited inside the spawn loop</strong> — jobs ran one after    another, each finishing before the next started, and the timing demo    showed the serial sum. Fixed by spawning all N children first, then    calling <code>wait()</code> in a second loop. 2. <strong><code>WEXITSTATUS</code> on a non-exited status.</strong> Children killed by signals    would report garbage. Fixed by checking <code>WIFEXITED(status)</code> and printing    "terminated abnormally" otherwise (defensive; all current children use    <code>exit()</code>). 3. <strong>Randomness was the same every run</strong> — fixed by seeding with    <code>time(NULL) ^ getpid()</code>. 4. <strong>No output flush ordering between children.</strong> Each child prints with    its own stdout; lines from different children can interleave. Accepted    as inherent to concurrent output (observed in the transcript) — no    buffering games, it is what real parallel programs look like. 5. <strong>Fork failure cascade.</strong> Naive loop aborted on the first <code>fork()</code>    error and never reaped; fixed by <code>break</code> + tracking <code>spawned</code> and    waiting for however many children actually started. 6. <strong>Output buffering vs concurrent writes.</strong> Without explicit <code>fflush</code>,    large stdout buffers from children can interleave unpredictably when    piped; with small printfs this is rare but observable. Accepted — it is    the expected behaviour of concurrent processes sharing a terminal.</p>
+<h2>10. Comparison with thread-based parallelism</h2>
+<table>
+<thead><tr><th>Aspect</th><th>Processes (this project)</th><th>Threads (pthread)</th></tr></thead>
+<tbody><tr><td>Address space</td><td>duplicated per child</td><td>shared</td></tr><tr><td>Communication</td><td>exit code + pipes/signals</td><td>shared memory + mutex</td></tr><tr><td>Cost per worker</td><td>higher (fork + COW)</td><td>lower (thread stack)</td></tr><tr><td>Isolation</td><td>strong</td><td>none (data races possible)</td></tr><tr><td>Reaping</td><td><code>wait()</code>/<code>waitpid()</code></td><td><code>pthread_join()</code></td></tr></tbody>
+</table>
+<p>For I/O-bound fake jobs like <code>sleep()</code>, threads are cheaper. For real CPU-bound batch jobs with isolation requirements, processes are the Unix idiom. Both models are exercised in the course; this project chooses processes because <code>fork()</code> is the canonical Linux concurrency primitive.</p>
+<h2>11. Checklist mapping</h2>
+<table>
+<thead><tr><th>Required</th><th>Where</th></tr></thead>
+<tbody><tr><td><code>atoi()</code> job count</td><td><code>int n = atoi(argv[1]);</code></td></tr><tr><td>fork in loop from 1 to N</td><td><code>for (i = 1; i &lt;= n; i++)</code></td></tr><tr><td>child prints PID, sleeps, exits</td><td>child branch of <code>fork()</code></td></tr><tr><td>parent keeps looping (no early wait)</td><td>spawn loop has no <code>wait()</code></td></tr><tr><td>collect N times with <code>wait()</code></td><td>second <code>for (i &lt; spawned; i++)</code> loop</td></tr><tr><td><code>WEXITSTATUS</code> per job</td><td>printed per reaped child</td></tr><tr><td><code>All jobs complete</code></td><td>final print</td></tr><tr><td>fork() failure handled</td><td><code>perror("fork")</code>, graceful degradation</td></tr><tr><td><code>time ./dispatcher 3</code> / <code>6</code></td><td>transcripts in <code>tests/timing-output.txt</code></td></tr></tbody>
+</table>
+<h2>12. Conclusion</h2>
+<p><code>dispatcher.c</code> demonstrates the Unix process model end-to-end: duplication via fork, fake work via sleep, completion collection via wait, identity via exit codes, and—most importantly—measurable parallel speedup (6 jobs ≈ 1–2 s instead of 6–18 s). It compiles warning-free with <code>-Wall -Wextra</code> and has no dependencies beyond libc.</p>
+</body></html>

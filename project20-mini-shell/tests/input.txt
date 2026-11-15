@@ -1,0 +1,9 @@
+ls -l
+date
+cd /tmp
+pwd
+cd
+pwd
+notacommand
+
+exit

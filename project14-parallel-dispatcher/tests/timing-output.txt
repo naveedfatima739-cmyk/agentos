@@ -1,0 +1,26 @@
+=== ./dispatcher 3 ===
+=== jobs: 3 ===
+Job 1 started, pid 471
+Job 2 started, pid 472
+Job 3 started, pid 473
+Child pid 471 exited with code 1
+Child pid 472 exited with code 2
+Child pid 473 exited with code 3
+All jobs complete (ran 3 job(s) in 1 s)
+wall time: 1032 ms
+
+=== jobs: 6 ===
+Job 4 started, pid 480
+Job 5 started, pid 481
+Job 3 started, pid 479
+Job 1 started, pid 477
+Job 2 started, pid 478
+Job 6 started, pid 482
+Child pid 480 exited with code 4
+Child pid 481 exited with code 5
+Child pid 479 exited with code 3
+Child pid 477 exited with code 1
+Child pid 478 exited with code 2
+Child pid 482 exited with code 6
+All jobs complete (ran 6 job(s) in 1 s)
+wall time: 1029 ms

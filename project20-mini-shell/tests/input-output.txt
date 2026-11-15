@@ -1,0 +1,9 @@
+/mnt/c/Users/USer/OneDrive/Desktop/myos/project20-mini-shell myshell> total 24
+-rwxrwxrwx 1 user user 16784 Nov 15 11:42 myshell
+-rwxrwxrwx 1 user user  2936 Nov 15 11:42 myshell.c
+drwxrwxrwx 1 user user  4096 Nov 15 11:43 tests
+/mnt/c/Users/USer/OneDrive/Desktop/myos/project20-mini-shell myshell> Sun Nov 15 11:43:15 PKT 2026
+/mnt/c/Users/USer/OneDrive/Desktop/myos/project20-mini-shell myshell> /tmp myshell> /tmp
+/tmp myshell> /home/user myshell> /home/user
+/home/user myshell> command not found: notacommand
+/home/user myshell> /home/user myshell> 

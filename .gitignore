@@ -1,0 +1,32 @@
+# ============================================
+# MyOS — Git ignore rules
+# ============================================
+
+# --- RSA PRIVATE KEY — never commit ---
+tools/devkey.txt
+
+# --- Build system ---
+kernel/build/
+tools/__pycache__/
+
+# --- Compiled binaries ---
+project20-mini-shell/myshell
+project14-parallel-dispatcher/dispatcher
+
+# --- Disk images (binary artifacts) ---
+*.img
+*.qcow2
+*.raw
+
+# --- Object files anywhere ---
+*.o
+
+# --- Python ---
+__pycache__/
+*.pyc
+
+# --- Editor/OS noise ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
