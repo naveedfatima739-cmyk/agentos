@@ -547,6 +547,54 @@ make clean && make
 
 ---
 
+## 18. Why the limitations remain (viva preparation)
+
+These are **deliberate scope boundaries, not unfinished bugs**. The goal was
+*depth* — prove, with machine-checked evidence, that an agent-first OS works —
+rather than *breadth* (support every hardware feature). Every limitation is
+documented openly so it cannot be mistaken for a hidden defect.
+
+### 18.1 Limitation-by-limitation rationale
+
+| Limitation | Why we did not do it | What it would really require |
+|---|---|---|
+| **32-bit only, no long mode** | We chose Multiboot 1 + 32-bit protected mode as the explicit target (`OS_SPEC.md` §2). It is enough to demonstrate ring0/ring3 isolation and paging. | A 64-bit port is effectively a new kernel: 64-bit GDT descriptors, 4-level page tables, `SYSCALL` instead of `int 0x80`, rewritten ISR/context-switch assembly, and every pointer-width assumption revisited. The entire 69-check gate would need rebuilding. |
+| **SMP: APs only tick a timer** | Bringing APs up *at all* was the hard, verifiable increment (ACPI → trampoline → LAPIC → per-CPU TSS). We stopped there on purpose. Running tasks on them would touch the already-verified single-CPU paths. | Spinlocks/mutexes for the scheduler, frame allocator and MyFS; per-CPU runqueues; TLB-shootdown IPIs; task migration. That is a full SMP kernel, not a feature toggle — and it would invalidate the "69 passed" evidence already held. |
+| **ATA: polled PIO only** | PIO is deterministic and simple, and sufficient to prove journaling and crash replay (gate stage 6). Correctness was the priority, not throughput. | Bus-master DMA descriptors, interrupt-driven completion, and a block-layer request queue with callbacks. |
+| **MyFS has no permissions/ownership** | Agent isolation is already enforced by **page directories + capability bits + the tool broker**. File permissions would be a second overlapping mechanism. | Adding uid/gid/mode to every inode changes the on-disk format, all `fsck` logic, and multiple gate assertions. Genuinely the next step — not a defect. |
+| **FS transactions disable interrupts** | Intentional: it makes journal commits atomic with respect to the PIT and scheduler. It is *correct*, just not highly concurrent. | Fine-grained locking and a transaction manager — which would risk the byte-exact crash-recovery guarantee that is actually verified. |
+| **Synchronous tool broker** | Simpler to reason about and fully audited. The needed syscalls (`SYS_AGENT_AWAIT` / `SYS_TOOL_DONE`) already exist, so this is a contained enhancement. | Scheduler work to park/resume agents on tool completion. |
+| **No network, GUI, bare-metal drivers** | Explicitly out of scope in the original plan. They do not demonstrate any of the five gaps AgentOS was built to fix. | Entire new subsystems — months of work, orthogonal to the project's thesis. |
+
+### 18.2 Ready-made answer for the teacher
+
+> "These are scope boundaries, not failures. We deliberately chose a narrow,
+> deeply verified system: every feature we claim is boot-tested and machine-checked
+> by a 69-check gate plus a 10-check SMP gate. Adding long mode, full SMP locking,
+> DMA or file permissions would have meant rewriting the verified core and losing
+> that evidence. We documented every unsupported area openly rather than claiming
+> capabilities we did not implement. The project's contribution is the agent-first
+> runtime — supervision, isolation, containment, native memory and verified boot —
+> not hardware coverage."
+
+This is a stronger position than claiming a half-working 64-bit or half-locked SMP
+kernel. An examiner can reproduce all 79 checks in minutes; they cannot reproduce
+vague claims.
+
+### 18.3 If you want to shrink the list before submitting
+
+Ordered by effort:
+
+1. **Async tool broker** — medium, contained; builds on syscalls already present.
+2. **MyFS permissions (uid/gid/mode)** — medium, but touches the on-disk format and `fsck`.
+3. **Interrupt-driven ATA** — large; needs a block request layer.
+4. **Real SMP task execution** — very large; shared-kernel locking + per-CPU schedulers.
+5. **x86-64 port** — effectively a rewrite.
+
+Options 1 and 2 are realistic before a deadline; 3–5 are separate projects.
+
+---
+
 **Bottom line for the teacher:** clone the repo, install five apt packages, run
 `make`, then `make run` (or `make run-smp`), and finally `make verify` +
 `make verify-smp`. The two green gate lines are the machine-checked proof that
