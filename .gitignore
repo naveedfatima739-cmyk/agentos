@@ -28,6 +28,10 @@ __pycache__/
 # --- Submission archives (hold the same content as the folders) ---
 *.zip
 
+# --- Generated PDF reports and report HTML (keep local only) ---
+*.pdf
+AgentOS_Submission_Report.html
+
 # --- Editor/OS noise ---
 .vscode/
 .idea/
