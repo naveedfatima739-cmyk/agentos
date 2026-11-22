@@ -273,7 +273,7 @@ ignored by Git — it must never be committed. `make sign` regenerates it if abs
 
 ## 7. Known limits (intentional)
 
-- 32-bit, single CPU — SMP is deliberately out of scope.
+- 32-bit only; SMP brings APs online but they do not run agent tasks yet (no shared-kernel locking/migration).
 - ATA: polled PIO, primary master only.
 - MyFS has no permissions/ownership yet; per-agent namespaces are the next step.
 - Filesystem transactions disable interrupts — correct, but not built for heavy
