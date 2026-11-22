@@ -1064,7 +1064,7 @@ void kernel_main(void) {
                 __asm__ volatile("cli; hlt");
         }
 
-        /* RSA-2048 KAT: verify the embedded signature over msg "agentos-v1-verify" */
+        /* RSA-2048 KAT: verify the embedded known-answer signature vector */
         int ok3 = rsa_verify(RSA_MSG_HASH, RSA_SIG, RSA_N, RSA_E);
         console_write(ok3 ? "[cryptotest] rsa-2048: PASS\n" : "[cryptotest] rsa-2048: FAIL\n");
         if (!ok3) {

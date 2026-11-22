@@ -31,7 +31,7 @@ call audited as `AUDIT_TOOL_CALL`/`AUDIT_TOOL_DENIED`.
   `/system/` refused by MyFS layer, audited via existing
   `AUDIT_TOOL_CALL`/`AUDIT_TOOL_DENIED`
 - [x] **Y.2 — ring3 role 11 (`filer`)**: reads `/notes/readme.txt` —
-  `file.read ok (140 bytes, starts with M)`; writes `/notes/from-agent.txt`
+  `file.read ok (143 bytes, starts with A)`; writes `/notes/from-agent.txt`
   — `file.write ok`. Verified live on a normal boot
 - [x] **Y.3 — ring3 role 12 (`filer-denied`)**: same call, empty tool_mask,
   expects `-1` → `tool denied as expected`. Audit shows `TOOL_DENIED 10`

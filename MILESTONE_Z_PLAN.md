@@ -15,7 +15,7 @@
   `free blocks 32380`, `free inodes 1010`.
 - [x] **Z.2 `hexdump <file> [n]`** — offset | 16 hex bytes | ASCII gutter per
   line; 128-byte default, 1024 cap. Verified: `/notes/readme.txt` decodes
-  exactly (`4d 79 4f 53…` = "AgentOS…"); `/boot.verify` shows the FNV baseline
+  exactly (`41 67 65 6e 74 4f 53…` = "AgentOS…"); `/boot.verify` shows the FNV baseline
   as hex-ASCII text.
 - [x] **Z.3 `audit-save`** — flushes the ring to `/audit.log` via
   `audit_persist()`; prints `[audit-save] wrote 256 event(s)`.

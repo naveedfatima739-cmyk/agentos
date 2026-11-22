@@ -450,8 +450,8 @@ guest verbatim (found via a new `DEBUG_GATE=1` transcript hook).
 
 - **A ring3 agent reads a file through the broker:** `filer` (role 11,
   mask `1<<10|1<<11`) calls `file.read` on `/notes/readme.txt` — the gate
-  asserts the transcript prints `[filer] file.read ok (140 bytes, starts
-  with M)`.
+  asserts the transcript prints `[filer] file.read ok (143 bytes, starts
+  with A)`.
 - **A ring3 agent writes a file through the broker:** `filer` then calls
   `file.write` on `/notes/from-agent.txt` (22 bytes) — transcript prints
   `[filer] file.write ok`; the file persists on the volume (fsck stays

@@ -221,9 +221,9 @@ role_filer:
     mov ebx, 10                                     ; file.read
     mov ecx, USER_DATA
     int 0x80
-    cmp eax, 140                                    ; readme.txt is exactly 140 bytes
+    cmp eax, 143                                    ; readme.txt is exactly 143 bytes
     jne fail
-    cmp byte [USER_DATA + 0x40], 'M'
+    cmp byte [USER_DATA + 0x40], 'A'                ; "AgentOS native storage..."
     jne fail
     mov esi, msg_filer_read
     call print
@@ -297,7 +297,7 @@ print:
 
 ; ---- Y: strings ----
 msg_filer:       db '[filer] brokered file tool test', 10, 0
-msg_filer_read:  db '[filer] file.read ok (140 bytes, starts with M)', 10, 0
+msg_filer_read:  db '[filer] file.read ok (143 bytes, starts with A)', 10, 0
 msg_filer_write: db '[filer] file.write ok', 10, 0
 msg_filer2:      db '[filer-denied] calling file.read with no mask', 10, 0
 msg_filer2_ok:   db '[filer-denied] tool denied as expected', 10, 0

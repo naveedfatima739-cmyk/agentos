@@ -749,8 +749,8 @@ Brokered file tools for ring3 agents — the agent-first storage gap is closed:
   read-only via the MyFS layer, fresh-file semantics on writes, 4096-byte cap,
   every call audited (`AUDIT_TOOL_CALL`/`AUDIT_TOOL_DENIED`)
 - new ring3 role 11 `filer` (mask `1<<10|1<<11`): reads `/notes/readme.txt`
-  (140 bytes, verified `M`), writes `/notes/from-agent.txt` — transcript:
-  `file.read ok (140 bytes, starts with M)` + `file.write ok`
+  (143 bytes, verified `A`), writes `/notes/from-agent.txt` — transcript:
+  `file.read ok (143 bytes, starts with A)` + `file.write ok`
 - new ring3 role 12 `filer-denied` (mask 0): same call → `tool denied as
   expected`, audit `TOOL_DENIED 10`
 - gate stage 1 asserts all markers on every run; the gate's stage-5 pid
@@ -767,7 +767,8 @@ Operator forensics — the console can now inspect raw storage artifacts:
   `fs_volume_info()`; read-only, locked)
 - `hexdump <file> [n]` — offset | hex bytes | ASCII gutter; 128-byte
   default, 1024 cap; verified decoding `/notes/readme.txt` byte-for-byte
-  (`4d 79 4f 53…`) and `/boot.verify` (FNV baseline as hex-ASCII text)
+  (`41 67 65 6e 74 4f 53…` = "AgentOS…") and `/boot.verify` (FNV baseline
+  as hex-ASCII text)
 - `audit-save` — flushes the in-memory audit ring to `/audit.log` via
   `audit_persist()`; verified `[audit-save] wrote 256 event(s) to /audit.log`
 - gate stage 5 extended to assert all three; **69/69** green; SELFTEST

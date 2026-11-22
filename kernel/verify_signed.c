@@ -2,7 +2,7 @@
  * AgentOS signed-boot verification (Milestone L)
  *
  * Layout of .verify_blob (filled at sign time):
- *   [0..8)    magic  "AGENTOSIG2\0"
+ *   [0..8)    magic  "AGTSIG2\0"  (must match sign_image.py)
  *   [8..264)  RSA modulus n  (64 little-endian u32 words, 256 B)
  *   [264..268) e (uint32 LE, 65537)
  *   [268..524) RSA signature sig (64 little-endian u32 words, 256 B)
@@ -32,7 +32,7 @@ int verify_signed_image(void) {
     const uint8_t *blob = (const uint8_t *)&__verify_blob_start;
 
     /* Blob must carry the magic — otherwise image is not signed. */
-    static const uint8_t magic[8] = { 'M','Y','O','S','I','G','2','\0' };
+    static const uint8_t magic[8] = { 'A','G','T','S','I','G','2','\0' };
     for (int i = 0; i < 8; i++) {
         if (blob[i] != magic[i])
             return -2;              /* unsigned image */

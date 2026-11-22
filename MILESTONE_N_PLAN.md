@@ -30,7 +30,7 @@ agentos> ls
 [file] memories  84
 ...
 agentos> ls /notes
-[file] readme.txt  140
+[file] readme.txt  143
 [file] large.dat  8192
 agentos> cat /notes/readme.txt
 AgentOS native storage is alive.
