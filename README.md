@@ -4,7 +4,7 @@
 
 AgentOS is a 32-bit Multiboot kernel plus an agent runtime, built entirely in
 WSL Ubuntu and tested only inside QEMU. Nothing is installed on, or written to,
-the Windows host. Version **v1.15**.
+the Windows host. Version **v1.16**.
 
 Repository: `naveedfatima739-cmyk/agentos` (private)
 
@@ -25,7 +25,8 @@ Design goals (all verified):
 4. Native agent memory service (store / embed / rank / context injection).
 5. Atomic updates and verified boot (FNV-1a, SHA-256, RSA-2048, A/B slots).
 6. Journaling filesystem with crash replay, `fsck`, and a RAM-disk fallback.
-7. Interactive operator console with 30 commands for live administration.
+7. SMP: multi-core boot via ACPI MADT, per-CPU stacks/TSS and LAPIC timers.
+8. Interactive operator console with 31 commands for live administration.
 
 ---
 
@@ -35,7 +36,7 @@ Design goals (all verified):
 ┌─────────────────────────────────────────────────────────────────┐
 │  OPERATOR CONSOLE (COM1 serial + VGA)                           │
 │  shell.c: help ps mem ls cat echo rm touch cp mv spawn update   │
-│           dmesg fsck stat uptime inspect prio verify fsinfo     │
+│           dmesg fsck stat uptime smp inspect prio verify fsinfo │
 │           hexdump audit-save pause resume kill audit sync       │
 │           whoami halt                                           │
 ├─────────────────────────────────────────────────────────────────┤
@@ -45,7 +46,8 @@ Design goals (all verified):
 │  watchdog · restart/quarantine · audit ring                     │
 ├─────────────────────────────────────────────────────────────────┤
 │  CORE KERNEL (ring0)                                            │
-│  GDT/TSS · IDT (32 exceptions + 16 IRQs + int 0x80) · PIC · PIT │
+│  GDT/TSS · IDT (32 exceptions + 16 IRQs + vector 0x40 + 0x80)   │
+│  PIC · PIT · LAPIC/AP trampoline · per-CPU stacks/TSS/ticks     │
 │  paging · extent frame allocator · preemptive aging scheduler   │
 │  context switch · syscall dispatch + pointer validation         │
 ├─────────────────────────────────────────────────────────────────┤
@@ -103,6 +105,17 @@ implemented in this repository. That is the point of the project.
 - Round-robin scheduler with **aging** — LOW agents cannot starve
 - Clean fault reporting: ring3 fault → kill agent; ring0 fault → FATAL halt
 
+### SMP (multi-core)
+- ACPI discovery: RSDP → RSDT → MADT (`APIC`) processor/LAPIC entries
+- LAPIC MMIO mapped on demand above the identity-mapped 32 MiB
+- Real-mode AP trampoline at physical `0x7000`: A20, private flat GDT,
+  protected mode, paging, kernel IDT, per-CPU TSS, then `smp_ap_main()`
+- INIT/SIPI startup with bounded wait; up to 4 CPUs
+- Per-CPU online flag, APIC id, tick counter and idle work counter
+- AP LAPIC timer on vector 0x40 (periodic, divide 128); BSP keeps PIT IRQ0
+- `smp` console command: CPU count, online count and per-CPU counters
+- Deliberate scope: BSP keeps the scheduler/allocator/FS; no shared locking yet
+
 ### Agent runtime
 - Lifecycle: create, run, pause, resume, sleep, wait, kill
 - Step budgets, CPU budgets, deadlines, watchdog heartbeats
@@ -136,13 +149,17 @@ implemented in this repository. That is the point of the project.
 
 ### Operator console
 `help`, `ps`, `mem`, `ls`, `cat`, `echo >`, `echo >>`, `rm`, `touch`, `cp`,
-`mv`, `spawn`, `update status`, `dmesg`, `fsck`, `stat`, `uptime`, `inspect`,
+`mv`, `spawn`, `update status`, `dmesg`, `fsck`, `stat`, `uptime`, `smp`, `inspect`,
 `prio`, `verify`, `fsinfo`, `hexdump`, `audit-save`, `pause`, `resume`, `kill`,
 `audit`, `sync`, `whoami`, `halt`
 
 ### Automated verification
 `make verify` → 9 stages, **69 checks**, expected result
 `AgentOS verification gate: 69 passed, 0 failed`.
+
+`make verify-smp` → **10 checks**: 2-CPU boot, AP online, AP ticks increasing,
+single-CPU fallback and normal build restored. Expected result
+`AgentOS SMP verification: 10 passed, 0 failed`.
 
 ---
 
@@ -165,6 +182,7 @@ make clean && make
 make run            # headless, RAM disk (fresh volume each boot)
 make run-disk       # headless, persistent 16 MiB disk (build/disk.img)
 make run-vga        # QEMU window with VGA text output
+make run-smp        # headless, two CPUs (MADT + AP startup)
 
 # 4. reboot on the same disk to prove persistence (counter increments)
 make disk
@@ -181,7 +199,7 @@ using an interactive build.
 make clean && make INTERACTIVE=1
 make run-disk
 # at the "AgentOS>" prompt try:
-#   help | ps | ls | inspect <pid> | prio <pid> high | pause <pid> | resume <pid>
+#   help | ps | ls | smp | inspect <pid> | prio <pid> high | pause <pid> | resume <pid>
 #   dmesg | fsck | fsinfo | stat /notes/readme.txt | hexdump /notes/readme.txt
 #   audit-save | verify | update status | sync | halt
 ```
@@ -203,11 +221,12 @@ make clean && make CRASHTEST=1 && make run-disk  # journal crash → replay on r
 
 Always finish with `make clean && make` to restore the normal build.
 
-### Full regression gate
+### Full regression gates
 
 ```bash
 cd /mnt/c/Users/USer/OneDrive/Desktop/agentos/kernel
-make verify
+make verify        # 69-check main gate
+make verify-smp    # 10-check multi-core gate (-smp 2)
 ```
 
 ### Course projects (separate, normal Linux C programs)
@@ -229,16 +248,23 @@ README.md                  this file (start here)
 OS_SPEC.md                 official project documentation + evidence
 ROADMAP.md                 A->Z milestone checklist (all done)
 MILESTONE_*_PLAN.md        plan for every individual milestone
-kernel/                    kernel source, Makefile, 36 KB README
+kernel/                    kernel source, Makefile, 38 KB README
   kernel/kernel.c          kernel_main and boot demos
   myfs.c                   custom journaling filesystem
   sched.c                  agent scheduler and lifecycle
+  smp.c / smp.h            ACPI MADT, LAPIC, AP startup, per-CPU state
+  boot/ap_trampoline.asm   real-mode -> protected-mode AP bootstrap
   shell.c                  operator console
   rsa.c / sha256.c         freestanding cryptography
-tools/                     sign_image.py, rsatool.py, verify_all.sh
+tools/                     sign_image.py, rsatool.py, verify_all.sh, verify_smp.sh
 project20-mini-shell/      Mini Shell course project + PDF report
 project14-parallel-dispatcher/  Parallel Job Dispatcher + PDF report
 ```
+
+**SMP scope:** the BSP still owns the scheduler, allocator and filesystem.
+Application processors bring themselves up, service their own LAPIC timer on
+vector 0x40 and report per-CPU state. Shared kernel subsystems are not yet
+lock-protected, so agent tasks are not migrated to APs.
 
 **Private key policy:** `tools/devkey.txt` is a generated development key and is
 ignored by Git — it must never be committed. `make sign` regenerates it if absent.

@@ -24,6 +24,7 @@
 #include "timer.h"
 #include "verify.h"
 #include "verify_signed.h"
+#include "smp.h"
 
 #define LINE_CAP  96
 #define ARGV_MAX  16
@@ -109,6 +110,7 @@ static void print_help(void) {
     console_write("  fsck        - read-only MyFS consistency audit\n");
     console_write("  stat <f>    - inode/type/size/blocks of a file or dir\n");
     console_write("  uptime      - seconds and ticks since boot\n");
+    console_write("  smp         - CPU count, APIC ids and per-CPU ticks\n");
     console_write("  inspect <pid> - deep per-agent view (caps, tools, budgets)\n");
     console_write("  prio <pid> <low|normal|high> - live re-prioritization\n");
     console_write("  verify      - read-only boot-chain integrity report\n");
@@ -573,6 +575,30 @@ static void cmd_uptime(void) {
     console_write(" ticks)\n");
 }
 
+static void cmd_smp(void) {
+    console_write("[smp] ");
+    console_write_dec(smp_cpu_count());
+    console_write(" CPU(s) detected, ");
+    console_write_dec(smp_online_count());
+    console_write(" online\n");
+    for (uint32_t i = 0; i < smp_cpu_count(); i++) {
+        const smp_cpu_t *c = smp_cpu_info(i);
+        if (!c)
+            break;
+        console_write("  cpu");
+        console_write_dec(i);
+        console_write("  id=");
+        console_write_dec(c->lapic_id);
+        console_write("  ");
+        console_write(c->online ? "online " : "offline");
+        console_write("  ticks=");
+        console_write_dec(c->ticks);
+        console_write("  work=");
+        console_write_dec(c->work);
+        console_write("\n");
+    }
+}
+
 static void cmd_touch(const char *path) {
     if (!path) {
         console_write("usage: touch <file>\n");
@@ -930,6 +956,10 @@ static void run_command(char *cmd) {
     }
     if (k_strcmp_local(argv[0], "uptime") == 0) {
         cmd_uptime();
+        return;
+    }
+    if (k_strcmp_local(argv[0], "smp") == 0) {
+        cmd_smp();
         return;
     }
     if (k_strcmp_local(argv[0], "inspect") == 0) {

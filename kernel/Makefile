@@ -21,11 +21,15 @@ DISK     := $(BUILD)/disk.img
 USER_BIN := $(BUILD)/agent.bin
 
 C_SOURCES   := $(wildcard *.c) kernel/kernel.c
-ASM_SOURCES := $(wildcard boot/*.asm asm/*.asm)
+# These two are built explicitly below: the trampoline is a flat binary,
+# and its ELF wrapper must wait for that binary before incbin.
+ASM_SOURCES := $(filter-out boot/ap_trampoline.asm asm/ap_trampoline_blob.asm,$(wildcard boot/*.asm asm/*.asm))
 
 C_OBJECTS   := $(patsubst %.c,$(BUILD)/%.o,$(notdir $(C_SOURCES)))
 ASM_OBJECTS := $(patsubst %.asm,$(BUILD)/%.o,$(notdir $(ASM_SOURCES)))
-OBJECTS     := $(ASM_OBJECTS) $(C_OBJECTS)
+TRAMP_BIN   := $(BUILD)/ap_trampoline.bin
+TRAMP_OBJ   := $(BUILD)/ap_trampoline_blob.o
+OBJECTS     := $(ASM_OBJECTS) $(C_OBJECTS) $(TRAMP_OBJ)
 
 all: $(TARGET)
 
@@ -48,6 +52,14 @@ $(BUILD)/%.o: asm/%.asm | $(BUILD)
 # -O0 keeps NASM multi-pass jump sizing stable for this small blob.
 $(USER_BIN): user/agent.asm | $(BUILD)
 	$(AS) -O0 -f bin $< -o $@
+
+# AP trampoline: flat binary copied to physical 0x7000, wrapped in an ELF
+# object so C can reference the bytes (and patch offsets) at run time.
+$(TRAMP_BIN): boot/ap_trampoline.asm | $(BUILD)
+	$(AS) -f bin $< -o $@
+
+$(TRAMP_OBJ): asm/ap_trampoline_blob.asm $(TRAMP_BIN) | $(BUILD)
+	$(AS) $(ASFLAGS) $< -o $@
 
 # Signed-image blob — MUST exist before link, and must rebuild when updated.
 $(BUILD)/verify.bin: | $(BUILD)
@@ -83,6 +95,14 @@ sign:
 run-signed: sign
 	qemu-system-x86_64 -kernel $(TARGET) -display none -serial stdio -no-reboot -m 128M
 
+# SMP: boot with two CPUs. The console `smp` command shows per-CPU state.
+run-smp: $(TARGET)
+	qemu-system-x86_64 -smp 2 -kernel $(TARGET) -display none -serial stdio -no-reboot -m 128M
+
+# Headless SMP regression: 2 CPUs online, both taking LAPIC timer IRQs.
+verify-smp: $(TARGET)
+	bash ../tools/verify_smp.sh
+
 run-vga: $(TARGET)
 	qemu-system-x86_64 -kernel $(TARGET) -no-reboot -m 128M
 
@@ -108,4 +128,4 @@ verify:
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all run run-vga disk run-disk run-disk-vga verify clean
+.PHONY: all run run-vga run-smp verify-smp disk run-disk run-disk-vga verify sign run-signed clean

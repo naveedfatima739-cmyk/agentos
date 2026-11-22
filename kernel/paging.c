@@ -15,6 +15,12 @@
 
 static uint32_t kernel_pd[1024] __attribute__((aligned(PAGE_SIZE)));
 static uint32_t kernel_pt[NUM_PAGE_TABLES][1024] __attribute__((aligned(PAGE_SIZE)));
+/* Spare page tables for supervisor-only MMIO/ACPI mappings above the
+ * identity-mapped 32 MiB. At most one is needed per 4 MiB region. */
+#define MMIO_REGION_COUNT 8u
+static uint32_t mmio_pt[MMIO_REGION_COUNT][1024] __attribute__((aligned(PAGE_SIZE)));
+static uint8_t  mmio_slot[1024];   /* PDE index -> slot+1, 0 = unused */
+static uint32_t mmio_used;
 static uint32_t active_pd;
 
 static inline void load_page_directory(uint32_t phys) {
@@ -55,6 +61,23 @@ uint32_t paging_mapped_pages(void) {
 
 uint32_t paging_kernel_pd_phys(void) {
     return (uint32_t)kernel_pd;
+}
+
+void paging_map_mmio(uint32_t phys) {
+    uint32_t page = phys & ~0xFFFu;
+    uint32_t pdi = page >> 22;
+    uint32_t pti = (page >> 12) & 0x3FFu;
+
+    uint32_t slot = mmio_slot[pdi];
+    if (slot == 0u) {
+        if (mmio_used >= MMIO_REGION_COUNT)
+            return;
+        slot = ++mmio_used;
+        mmio_slot[pdi] = (uint8_t)slot;
+        kernel_pd[pdi] = ((uint32_t)mmio_pt[slot - 1u]) | PAGE_PRESENT | PAGE_RW;
+    }
+    mmio_pt[slot - 1u][pti] = page | PAGE_PRESENT | PAGE_RW;
+    invlpg(page);
 }
 
 void paging_switch(uint32_t pd_phys) {

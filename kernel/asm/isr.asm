@@ -51,6 +51,13 @@ irq%1:
 %assign i i+1
 %endrep
 
+; ---- Local APIC timer on APs (vector 0x40) ----
+global smp_timer_stub
+smp_timer_stub:
+    push dword 0
+    push dword 0x40
+    jmp isr_common_stub
+
 ; ---- Syscall gate (int 0x80) ----
 global syscall_stub
 syscall_stub:

@@ -22,6 +22,7 @@ static struct idt_ptr   idtp;
 /* Stub address tables exported from asm/isr.asm */
 extern uint32_t isr_stub_table[];
 extern uint32_t irq_stub_table[];
+extern uint32_t smp_timer_stub[];
 
 extern void idt_load(uint32_t idt_ptr_addr);
 extern void syscall_stub(void);
@@ -53,8 +54,16 @@ void idt_init(void) {
     for (int i = 0; i < 16; i++)
         idt_set_gate((uint8_t)(32 + i), irq_stub_table[i], 0x08, 0x8E);
 
+    /* vector 0x40: local APIC timer on application processors.
+     * Not routed through the PIC; the BSP never enables its LVT timer. */
+    idt_set_gate(0x40, (uint32_t)smp_timer_stub, 0x08, 0x8E);
+
     /* int 0x80: DPL=3 so ring3 code can call it once user mode exists. */
     idt_set_gate(0x80, (uint32_t)syscall_stub, 0x08, 0xEE);
 
     idt_load((uint32_t)&idtp);
+}
+
+uint32_t idt_pointer_addr(void) {
+    return (uint32_t)&idtp;
 }

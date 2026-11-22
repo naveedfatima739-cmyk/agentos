@@ -19,4 +19,7 @@ typedef struct {
 void idt_init(void);
 void idt_set_gate(uint8_t num, uint32_t base, uint16_t sel, uint8_t flags);
 
+/* Linear address of the 6-byte IDT pointer, used by the AP trampoline. */
+uint32_t idt_pointer_addr(void);
+
 #endif

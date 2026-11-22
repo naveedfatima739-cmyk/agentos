@@ -94,6 +94,7 @@ Everything below was built from scratch and verified by booting QEMU.
 | X — verify status | boot-chain readout; found + fixed the FNV same-instant tautology | ✅ verified (v1.13) |
 | Y — Brokered file tools | capability-gated, audited file I/O for ring3 agents | ✅ verified (v1.14) |
 | Z — Operator forensics | `fsinfo` geometry, `hexdump`, `audit-save` flush | ✅ verified (v1.15) |
+| AA — SMP | ACPI MADT CPU discovery, LAPIC MMIO, AP trampoline, per-CPU LAPIC timers, `smp` console command | ✅ verified (v1.16) |
 
 ### Milestone D evidence
 
@@ -479,6 +480,27 @@ guest verbatim (found via a new `DEBUG_GATE=1` transcript hook).
 - **Release gate:** re-run green (**69/69** — two more stage-5 checks);
   SELFTEST passes. The gate now also includes a `DEBUG_GATE=1` transcript
   dump for post-mortems.
+
+### Milestone AA evidence (v1.16)
+
+- **ACPI discovery:** boot log prints `SMP: MADT reports 2 CPU(s), LAPIC @
+  0xFEE00000` for `qemu-system-x86_64 -smp 2`; the RSDP is found by its
+  exact 8-byte signature `RSD PTR ` in the 0xE0000..0xFFFFF region and the
+  RSDT/MADT pages (above the 32 MiB identity map) are mapped on demand by
+  `paging_map_mmio()`.
+- **AP startup:** `SMP: CPU 1 online (APIC id 1)`; the trampoline at
+  physical 0x7000 moves the AP from real mode through a private flat GDT,
+  protected mode, kernel paging, kernel IDT and a per-CPU TSS into
+  `smp_ap_main()` after INIT + two SIPIs.
+- **Per-CPU timers:** two `smp` samples 2 s apart report `2 CPU(s)
+  detected, 2 online` and `cpu1 ... ticks=4738 -> 4970` (about 116 Hz);
+  `cpu0` stays at `ticks=0` because the BSP keeps the PIT-driven scheduler.
+- **No regressions:** no `FATAL` lines in either the 2-CPU or 1-CPU boot;
+  `make verify-smp` reports **10 passed, 0 failed** and the main release
+  gate stays **69 passed, 0 failed**.
+- **Bounded scope:** shared kernel subsystems (scheduler, allocator,
+  filesystem) remain BSP-owned; APs only touch their own state and LAPIC,
+  so no locking or task migration is claimed.
 
 ---
 

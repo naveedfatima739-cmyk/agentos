@@ -39,6 +39,10 @@ uint32_t paging_mapped_pages(void);
 
 uint32_t paging_kernel_pd_phys(void);
 
+/* Identity-map one 4 KiB MMIO page (e.g. the local APIC at 0xFEE00000)
+ * into the kernel directory. Supervisor-only, cache-default. */
+void paging_map_mmio(uint32_t phys);
+
 /* Load a page directory if it differs from the active one. */
 void paging_switch(uint32_t pd_phys);
 void paging_flush_tlb(void);

@@ -12,6 +12,7 @@
 #include "timer.h"
 #include "sched.h"
 #include "syscall.h"
+#include "smp.h"
 
 static const char *exception_name(uint32_t n) {
     switch (n) {
@@ -46,6 +47,12 @@ static uint32_t read_cr2(void) {
 }
 
 void isr_handler(registers_t *r) {
+    /* ---- AP local-APIC timer: no PIC EOI, no BSP scheduler ---- */
+    if (r->int_no == 0x40) {
+        smp_timer_irq();
+        return;
+    }
+
     /* ---- syscall gate ---- */
     if (r->int_no == 0x80) {
         syscall_handler(r);
@@ -85,6 +92,8 @@ void isr_handler(registers_t *r) {
         console_write_hex(r->err_code);
         console_write("  eip=");
         console_write_hex(r->eip);
+        console_write("  cr2=");
+        console_write_hex(read_cr2());
         console_write("\n[AgentOS] System halted.\n");
 
         for (;;)

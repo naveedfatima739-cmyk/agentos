@@ -61,13 +61,14 @@
 #include "verify.h"
 #include "verify_signed.h"
 #include "shell.h"
+#include "smp.h"
 
 #define TIMER_HZ 100
 
 static void banner(void) {
     console_write("=============================================\n");
-    console_write("   AgentOS v1.15  --  AI-Agent Operating System\n");
-    console_write("   v1.15: operator forensics (fsinfo/hexdump/audit-save)\n");
+    console_write("   AgentOS v1.16  --  AI-Agent Operating System\n");
+    console_write("   v1.16: SMP (multi-core boot, per-CPU LAPIC timers)\n");
     console_write("=============================================\n\n");
 }
 
@@ -972,6 +973,10 @@ void kernel_main(void) {
     console_write("[ ok ] paging enabled (");
     console_write_dec(paging_mapped_pages() * 4096 / (1024 * 1024));
     console_write(" MiB identity-mapped)\n");
+
+    /* SMP: discover CPUs via ACPI MADT, map the LAPIC and start APs.
+     * The BSP scheduler is untouched; APs only tick their local APIC. */
+    smp_init();
 
     fs_demo();
 

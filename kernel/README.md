@@ -33,6 +33,7 @@ nothing is installed on or written to the Windows host.
 | X | `verify status` + FNV same-instant tautology fixed | ✅ done — v1.13 |
 | Y | Brokered file tools for ring3 agents (`file.read`/`file.write`) | ✅ done — v1.14 |
 | Z | Operator forensics (`fsinfo`, `hexdump`, `audit-save`) | ✅ done — v1.15 |
+| AA | SMP (ACPI MADT, LAPIC, AP trampoline, per-CPU timers) | ✅ done — v1.16 |
 
 ### Milestone B
 
@@ -774,5 +775,41 @@ Operator forensics — the console can now inspect raw storage artifacts:
 - gate stage 5 extended to assert all three; **69/69** green; SELFTEST
   passes; gate gained a `DEBUG_GATE=1` transcript-dump hook for post-mortems
 
-Remaining for vNext: SMP (intentionally out of scope for the single-CPU
-design).
+## v1.16 — Released (milestone AA complete)
+
+SMP — multi-core boot with per-CPU LAPIC timers, without disturbing the
+single-CPU agent scheduler:
+
+- **Discovery:** ACPI RSDP (`RSD PTR ` in the 0xE0000..0xFFFFF ROM region)
+  → RSDT → MADT (`APIC`). Enabled processor entries and the LAPIC address
+  are parsed; up to 4 CPUs are supported. Missing tables fall back cleanly
+  to a 1-CPU boot.
+- **Mapping:** ACPI tables live above the 32 MiB identity map, so
+  `paging_map_mmio()` installs supervisor-only identity mappings for each
+  4 MiB region on demand (8 spare page tables), including the LAPIC at
+  `0xFEE00000`.
+- **AP startup:** a 4 KiB flat trampoline is copied to physical `0x7000`
+  and entered at SIPI vector `0x07`. The AP enables A20, loads a private
+  flat GDT, switches to protected mode with the kernel page directory,
+  loads the kernel IDT, installs its own TSS and calls `smp_ap_main()`.
+  INIT + two SIPIs are sent through the BSP LAPIC with a bounded wait.
+- **Per-CPU state:** each CPU has an `online` flag, APIC id, tick counter
+  and idle work counter. Only the owning CPU writes its counters; the AP
+  increments `online_count` itself once it reaches `smp_ap_main()`.
+- **AP timer:** the AP programs its local APIC timer (divide 128, periodic,
+  vector `0x40`) and uses `sti; hlt` in its idle loop. Vector `0x40` is
+  dispatched directly in `isr_handler()`; it writes the LAPIC EOI and bumps
+  that CPU's tick counter. The BSP LVT timer stays masked — the PIT still
+  drives the scheduler.
+- **`smp` console command:** CPU count, online count and per-CPU APIC id,
+  status, ticks and work.
+- **`make run-smp`** — headless QEMU boot with `-smp 2`.
+- **`make verify-smp`** — new 10-check headless gate: MADT sees 2 CPUs,
+  AP answers the SIPI, console reports 2/2 online, AP ticks increase
+  between two samples, single-CPU fallback stays FATAL-free, and the normal
+  build is restored. Observed `ticks=4738 -> 4970` at ~116 Hz.
+- Full main gate remains **69/69** green; SELFTEST passes.
+
+**Deliberate scope:** the BSP keeps the scheduler, frame allocator and
+filesystem. No shared kernel locking or task migration is added yet, so
+APs do not run agent workloads.

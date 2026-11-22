@@ -170,6 +170,18 @@
 - [x] Z.3 `audit-save` — flush the audit ring to /audit.log on demand
 - [x] Z.4 v1.15 released (gate 69/69)
 
+## AA.1..AA.5 — SMP (multi-core boot)
+
+- [x] AA.1 ACPI discovery: RSDP (`RSD PTR `) → RSDT → MADT, enabled CPU
+      entries and LAPIC address; on-demand MMIO mapping above 32 MiB
+- [x] AA.2 AP trampoline at physical 0x7000: A20, private flat GDT,
+      protected mode, kernel page directory/IDT, per-CPU TSS; INIT + 2 SIPI
+- [x] AA.3 Per-CPU state and LAPIC timer on vector 0x40; `smp` console
+      command reports CPU count, online count, APIC id, ticks and work
+- [x] AA.4 Headless `make verify-smp` gate: 10 checks (2-CPU boot, AP
+      online, AP ticks advancing, 1-CPU fallback, normal build restored)
+- [x] AA.5 v1.16 released (main gate 69/69, SMP gate 10/10)
+
 ## Dependency-Ordered Build Milestones
 
 | Step | Milestone | Unlocks | Status |
@@ -200,3 +212,4 @@
 | X | `verify status` + FNV-tautology fix | ship v1.13 | ✅ DONE — v1.13 |
 | Y | Brokered file tools for ring3 agents (file.read/file.write) | ship v1.14 | ✅ DONE — v1.14 |
 | Z | Operator forensics (fsinfo, hexdump, audit-save) | ship v1.15 | ✅ DONE — v1.15 |
+| AA | SMP (ACPI MADT, LAPIC, AP trampoline, per-CPU timers) | ship v1.16 | ✅ DONE — v1.16 |
