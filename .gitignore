@@ -31,6 +31,7 @@ __pycache__/
 # --- Generated PDF reports and report HTML (keep local only) ---
 *.pdf
 AgentOS_Submission_Report.html
+SUBMISSION_GUIDE.md
 
 # --- Editor/OS noise ---
 .vscode/
